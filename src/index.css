@@ -6,50 +6,52 @@
 
 @layer base {
   :root {
-    /* Arth A.I — premium dark terminal-meets-campus */
-    --background: 240 20% 5%;       /* #0A0A0F */
-    --foreground: 220 20% 96%;
+    /* Arth A.I — Commerce Student OS. Editorial dark, teal + amber. */
+    --background: 180 10% 4%;          /* near-black with cool tint */
+    --foreground: 180 14% 96%;
 
-    --surface: 240 18% 8%;          /* #111118 */
-    --card: 240 16% 11%;            /* #16161F */
-    --card-foreground: 220 20% 96%;
+    --surface: 185 12% 6%;
+    --card: 185 12% 8%;
+    --card-foreground: 180 14% 96%;
 
-    --popover: 240 16% 11%;
-    --popover-foreground: 220 20% 96%;
+    --popover: 185 14% 7%;
+    --popover-foreground: 180 14% 96%;
 
-    --primary: 217 91% 64%;         /* #4F8EF7 */
-    --primary-foreground: 240 20% 5%;
+    --primary: 178 62% 48%;            /* teal — pulled from logo */
+    --primary-foreground: 185 30% 6%;
+    --primary-glow: 178 70% 60%;
 
-    --secondary: 258 90% 76%;       /* #A78BFA */
-    --secondary-foreground: 240 20% 5%;
+    --secondary: 32 80% 60%;           /* amber — pulled from logo */
+    --secondary-foreground: 185 30% 6%;
 
-    --muted: 240 12% 14%;
-    --muted-foreground: 220 10% 62%;
+    --muted: 185 10% 11%;
+    --muted-foreground: 180 6% 60%;
 
-    --accent: 217 91% 64%;
-    --accent-foreground: 240 20% 5%;
+    --accent: 178 62% 48%;
+    --accent-foreground: 185 30% 6%;
 
     --destructive: 0 70% 55%;
-    --destructive-foreground: 220 20% 96%;
+    --destructive-foreground: 180 14% 96%;
 
-    --border: 240 10% 16%;
-    --input: 240 12% 14%;
-    --ring: 217 91% 64%;
+    --border: 185 10% 14%;
+    --input: 185 10% 12%;
+    --ring: 178 62% 48%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 240 18% 7%;
-    --sidebar-foreground: 220 14% 75%;
-    --sidebar-primary: 217 91% 64%;
-    --sidebar-primary-foreground: 240 20% 5%;
-    --sidebar-accent: 240 14% 12%;
-    --sidebar-accent-foreground: 220 20% 96%;
-    --sidebar-border: 240 10% 14%;
-    --sidebar-ring: 217 91% 64%;
+    --sidebar-background: 185 14% 5%;
+    --sidebar-foreground: 180 8% 72%;
+    --sidebar-primary: 178 62% 48%;
+    --sidebar-primary-foreground: 185 30% 6%;
+    --sidebar-accent: 185 12% 10%;
+    --sidebar-accent-foreground: 180 14% 96%;
+    --sidebar-border: 185 10% 12%;
+    --sidebar-ring: 178 62% 48%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(217 91% 64%), hsl(258 90% 76%));
-    --gradient-glow: radial-gradient(ellipse at top, hsl(217 91% 64% / 0.18), transparent 60%);
-    --shadow-elegant: 0 20px 60px -20px hsl(217 91% 64% / 0.35);
+    --gradient-primary: linear-gradient(135deg, hsl(178 62% 48%), hsl(32 80% 60%));
+    --gradient-glow: radial-gradient(ellipse 80% 50% at 50% 0%, hsl(178 62% 48% / 0.14), transparent 70%);
+    --shadow-elegant: 0 30px 80px -30px hsl(178 62% 48% / 0.35);
+    --shadow-soft: 0 1px 0 hsl(180 14% 96% / 0.04) inset, 0 20px 40px -20px hsl(0 0% 0% / 0.6);
   }
 }
 
@@ -74,10 +76,10 @@
 
 @layer utilities {
   .glass {
-    background: hsl(240 16% 11% / 0.6);
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-    border: 1px solid hsl(220 20% 96% / 0.06);
+    background: hsl(185 12% 8% / 0.55);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border: 1px solid hsl(180 14% 96% / 0.06);
   }
   .gradient-text {
     background: var(--gradient-primary);
@@ -85,6 +87,8 @@
     background-clip: text;
     color: transparent;
   }
+  .hairline { border-color: hsl(180 14% 96% / 0.07); }
+  .text-balance { text-wrap: balance; }
   .grain::before {
     content: '';
     position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
