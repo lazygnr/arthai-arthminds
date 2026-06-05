@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    /* Arth A.I — Commerce Student OS. Editorial dark, teal + amber. */
+    /* Arth A.I. Editorial dark, teal + amber. */
     --background: 180 10% 4%;          /* near-black with cool tint */
     --foreground: 180 14% 96%;
 
@@ -17,11 +17,11 @@
     --popover: 185 14% 7%;
     --popover-foreground: 180 14% 96%;
 
-    --primary: 178 62% 48%;            /* teal — pulled from logo */
+    --primary: 178 62% 48%;            /* teal pulled from logo */
     --primary-foreground: 185 30% 6%;
     --primary-glow: 178 70% 60%;
 
-    --secondary: 32 80% 60%;           /* amber — pulled from logo */
+    --secondary: 32 80% 60%;           /* amber pulled from logo */
     --secondary-foreground: 185 30% 6%;
 
     --muted: 185 10% 11%;
