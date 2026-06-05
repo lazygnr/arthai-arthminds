@@ -1,6 +1,6 @@
 export const ARTH = {
   tagline: "Think Arth. Think Ahead.",
-  positioning: "The Operating System for Commerce Students.",
+  positioning: "The personal intelligence platform for commerce students.",
   email: "arthai.site@gmail.com",
   instagram: "https://www.instagram.com/arth.ai.ig?igsh=MXY1aGFvaWV0ZTljdg==",
   founder: {

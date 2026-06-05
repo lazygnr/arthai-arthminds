@@ -115,7 +115,7 @@ export default function ArthAI() {
           {messages.length === 0 ? (
             <div className="text-center py-16">
               <h1 className="font-display text-3xl md:text-4xl font-semibold mb-2">How can I help, {(profile?.full_name || "friend").split(" ")[0]}?</h1>
-              <p className="text-muted-foreground mb-8">Tutoring, notes, plans, and answers — for commerce.</p>
+              <p className="text-muted-foreground mb-8">Tutoring, notes, plans, and answers for commerce.</p>
               <div className="grid sm:grid-cols-2 gap-2 max-w-xl mx-auto">
                 {suggestions.map((s) => (
                   <button key={s} onClick={() => send(s)} className="text-left text-sm rounded-xl border border-border/60 bg-card p-3 hover:bg-card/70 transition-colors">{s}</button>

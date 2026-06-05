@@ -35,7 +35,7 @@ const App = () => (
               <Route path="notes" element={<Notes />} />
               <Route path="memory" element={<Memory />} />
               <Route path="settings" element={<SettingsPage />} />
-              <Route path="documents" element={<ComingSoon title="Document Intelligence" hint="Upload PDFs, DOCX, PPT — summarize, Q&A, extract." />} />
+              <Route path="documents" element={<ComingSoon title="Document Intelligence" hint="Upload PDFs, DOCX, PPT. Summarize, Q&A, extract." />} />
               <Route path="mindmaps" element={<ComingSoon title="Mind Maps" hint="Generate interactive maps from any topic." />} />
               <Route path="timer" element={<ComingSoon title="Focus Timer" hint="Pomodoro, deep work, ambient audio." />} />
               <Route path="career" element={<ComingSoon title="Career Hub" hint="Roadmaps, resume builder, calculators." />} />

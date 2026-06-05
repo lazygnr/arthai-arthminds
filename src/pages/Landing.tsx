@@ -16,12 +16,12 @@ const modules = [
   { icon: Network,    kw: "Visualize", title: "Mind Maps",      desc: "See concepts as a structure. Expand branches. Export for revision." },
   { icon: TimerReset, kw: "Focus",     title: "Deep Work",      desc: "Pomodoro and long-session focus. Built for study marathons." },
   { icon: Briefcase,  kw: "Career",    title: "Career Hub",     desc: "Roadmaps for CA, CMA, CS, MBA, Banking, Fintech, and Consulting." },
-  { icon: Map,        kw: "Plan",      title: "Roadmaps",       desc: "Semester plans, exam timelines, and weekly targets — at a glance." },
+  { icon: Map,        kw: "Plan",      title: "Roadmaps",       desc: "Semester plans, exam timelines, and weekly targets at a glance." },
   { icon: Newspaper,  kw: "Read",      title: "Commerce News",  desc: "Editorial, distraction-free briefings. Explained for students." },
 ];
 
 const pillars = [
-  { k: "01", t: "A workspace, not a chatbot", d: "Notes, documents, mind maps, focus and career — unified in one calm surface." },
+  { k: "01", t: "A workspace, not a chatbot", d: "Notes, documents, mind maps, focus and career unified in one calm surface." },
   { k: "02", t: "Tuned for commerce",          d: "Built on the commerce syllabus and Indian context. From B.Com to MBA." },
   { k: "03", t: "Optional memory, always yours", d: "Arth remembers your goals only if you turn memory on. Off by default, on by intent." },
 ];
@@ -62,14 +62,14 @@ export default function Landing() {
           >
             <div className="inline-flex items-center gap-2 rounded-full border hairline bg-card/40 px-3 py-1 text-xs text-muted-foreground mb-8">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              <span className="font-mono tracking-wider uppercase text-[10px]">Commerce Student OS · v1</span>
+              <span className="font-mono tracking-wider uppercase text-[10px]">Arth A.I · v1</span>
             </div>
             <h1 className="font-display font-semibold text-balance text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.95] tracking-[-0.04em]">
               Think Arth.<br />
               <span className="text-muted-foreground/70">Think Ahead.</span>
             </h1>
             <p className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed text-balance">
-              The personal intelligence platform built exclusively for commerce students in India — from B.Com semesters to CA articleship and MBA placements.
+              The personal intelligence platform built exclusively for commerce students in India from B.Com semesters to CA articleship and MBA placements.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="h-12 px-6 bg-primary text-primary-foreground hover:bg-primary/90 shadow-[var(--shadow-elegant)]">
@@ -162,14 +162,14 @@ export default function Landing() {
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground mb-4">About Arth A.I</p>
             <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6 tracking-tight text-balance">A workspace that understands commerce.</h2>
             <p className="text-muted-foreground leading-relaxed text-balance">
-              Arth A.I is built for students who care about their craft. Tutoring, notes, documents, mind maps, focus, and career — unified, calm, intelligent. It is not an AI wrapper. It is a long-session companion designed for the way commerce is actually studied in India.
+              Arth A.I is built for students who care about their craft. Tutoring, notes, documents, mind maps, focus, and career unified, calm, intelligent. It is not an AI wrapper. It is a long-session companion designed for the way commerce is actually studied in India.
             </p>
           </div>
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground mb-4">About Arth Minds</p>
             <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6 tracking-tight text-balance">The studio behind Arth.</h2>
             <p className="text-muted-foreground leading-relaxed text-balance">
-              Arth Minds designs intelligent tools for ambitious students. We believe a great education product should feel like a quiet, well-organized desk — not a noisy app. We build for the long hours, the late nights, and the careers being shaped.
+              Arth Minds designs intelligent tools for ambitious students. We believe a great education product should feel like a quiet, well-organized desk, not a noisy app. We build for the long hours, the late nights, and the careers being shaped.
             </p>
           </div>
         </div>
@@ -239,7 +239,7 @@ export default function Landing() {
           <div>
             <Logo size="sm" />
             <p className="mt-4 text-xs text-muted-foreground leading-relaxed">
-              The Operating System for Commerce Students.<br />
+              The personal intelligence platform for commerce students.<br />
               Built by Arth Minds, in India.
             </p>
           </div>
@@ -271,7 +271,7 @@ export default function Landing() {
         <div className="border-t hairline">
           <div className="container py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="text-xs text-muted-foreground font-mono">© {new Date().getFullYear()} Arth Minds · Think Arth. Think Ahead.</p>
-            <p className="text-xs text-muted-foreground font-mono inline-flex items-center gap-2"><Sparkles className="h-3 w-3 text-primary" /> Commerce Student OS</p>
+            <p className="text-xs text-muted-foreground font-mono inline-flex items-center gap-2"><Sparkles className="h-3 w-3 text-primary" /> Arth A.I</p>
           </div>
         </div>
       </footer>
