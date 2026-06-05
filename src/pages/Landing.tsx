@@ -4,6 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { ARTH } from "@/lib/brand";
 import logoAsset from "@/assets/arth-logo.asset.json";
+import heroImg from "@/assets/hero-skyline.jpg.asset.json";
+import deskImg from "@/assets/desk-night.jpg.asset.json";
+import libraryImg from "@/assets/library-dawn.jpg.asset.json";
+import rotundaImg from "@/assets/rotunda-stair.jpg.asset.json";
 import {
   ArrowRight, Sparkles, Brain, Notebook, Network, TimerReset,
   Briefcase, Newspaper, FileText, Map, GraduationCap, Linkedin, Instagram, Mail,
@@ -55,20 +59,20 @@ export default function Landing() {
           className="absolute inset-0 -z-10 opacity-[0.07] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"
           style={{ backgroundImage: "linear-gradient(hsl(var(--foreground)/0.4) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)/0.4) 1px, transparent 1px)", backgroundSize: "44px 44px" }}
         />
-        <div className="container relative pt-20 pb-28 md:pt-32 md:pb-40">
+        <div className="container relative pt-20 pb-28 md:pt-28 md:pb-32 grid lg:grid-cols-12 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="max-w-4xl"
+            className="lg:col-span-7 max-w-2xl"
           >
             <div className="inline-flex items-center gap-2 rounded-full border hairline bg-card/40 px-3 py-1 text-xs text-muted-foreground mb-8">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
               <span className="font-mono tracking-wider uppercase text-[10px]">Arth A.I · v1</span>
             </div>
-            <h1 className="font-display font-semibold text-balance text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.95] tracking-[-0.04em]">
+            <h1 className="font-display font-semibold text-balance text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.95] tracking-[-0.04em]">
               Think Arth.<br />
               <span className="text-muted-foreground/70">Think Ahead.</span>
             </h1>
-            <p className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed text-balance">
+            <p className="mt-8 text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed text-balance">
               The personal intelligence platform built exclusively for commerce students in India from B.Com semesters to CA articleship and MBA placements.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -89,14 +93,23 @@ export default function Landing() {
             </div>
           </motion.div>
 
-          {/* Logo medallion */}
+          {/* Editorial hero image */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.1 }}
-            className="hidden lg:block absolute right-8 top-24 pointer-events-none"
+            initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: 0.1 }}
+            className="lg:col-span-5 relative"
           >
-            <div className="relative h-[420px] w-[420px]">
-              <div className="absolute inset-0 rounded-full bg-primary/10 blur-3xl" />
-              <img src={logoAsset.url} alt="" className="relative h-full w-full object-cover rounded-full opacity-90" />
+            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border hairline shadow-[var(--shadow-elegant)]">
+              <img
+                src={heroImg.url}
+                alt="A commerce student looking toward a financial district skyline at golden hour"
+                width={1600} height={1280}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6">
+                <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground">Chapter 01</p>
+                <p className="font-display text-sm mt-1 text-foreground/90">The view from the top floor.</p>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -105,19 +118,23 @@ export default function Landing() {
       {/* Manifesto / pillars */}
       <section id="manifesto" className="border-t hairline">
         <div className="container py-24 md:py-32">
-          <div className="grid md:grid-cols-12 gap-12">
-            <div className="md:col-span-4">
+          <div className="grid md:grid-cols-12 gap-12 items-start">
+            <div className="md:col-span-5">
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground mb-4">Manifesto</p>
-              <h2 className="font-display text-3xl md:text-5xl font-semibold tracking-tight text-balance">
+              <h2 className="font-display text-3xl md:text-5xl font-semibold tracking-tight text-balance mb-8">
                 Built like a workspace. Felt like a campus.
               </h2>
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border hairline">
+                <img src={deskImg.url} alt="A quiet study desk lit by a brass lamp at night" loading="lazy" width={1400} height={1000} className="absolute inset-0 h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+              </div>
             </div>
-            <div className="md:col-span-8 grid sm:grid-cols-3 gap-px bg-border/60 border hairline rounded-2xl overflow-hidden">
+            <div className="md:col-span-7 grid sm:grid-cols-1 gap-px bg-border/60 border hairline rounded-2xl overflow-hidden">
               {pillars.map((p) => (
-                <div key={p.k} className="bg-card p-8">
-                  <div className="text-xs font-mono text-primary mb-6">{p.k}</div>
-                  <h3 className="font-display text-lg font-semibold mb-2">{p.t}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{p.d}</p>
+                <div key={p.k} className="bg-card p-8 md:p-10">
+                  <div className="text-xs font-mono text-primary mb-4">{p.k}</div>
+                  <h3 className="font-display text-xl font-semibold mb-2">{p.t}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed max-w-md">{p.d}</p>
                 </div>
               ))}
             </div>
@@ -157,20 +174,31 @@ export default function Landing() {
 
       {/* Studio */}
       <section id="studio" className="border-t hairline">
-        <div className="container py-24 md:py-32 grid md:grid-cols-2 gap-16 md:gap-24">
-          <div>
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground mb-4">About Arth A.I</p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6 tracking-tight text-balance">A workspace that understands commerce.</h2>
-            <p className="text-muted-foreground leading-relaxed text-balance">
-              Arth A.I is built for students who care about their craft. Tutoring, notes, documents, mind maps, focus, and career unified, calm, intelligent. It is not an AI wrapper. It is a long-session companion designed for the way commerce is actually studied in India.
-            </p>
+        <div className="container py-24 md:py-32">
+          <div className="relative aspect-[21/9] rounded-2xl overflow-hidden border hairline mb-16">
+            <img src={libraryImg.url} alt="A grand library reading room at dawn" loading="lazy" width={1400} height={1000} className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent" />
+            <div className="absolute inset-0 flex items-end p-8 md:p-12">
+              <p className="font-display text-2xl md:text-4xl max-w-xl text-balance leading-tight">
+                A quiet room. A long table. <span className="text-muted-foreground/70">A future being written.</span>
+              </p>
+            </div>
           </div>
-          <div>
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground mb-4">About Arth Minds</p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6 tracking-tight text-balance">The studio behind Arth.</h2>
-            <p className="text-muted-foreground leading-relaxed text-balance">
-              Arth Minds designs intelligent tools for ambitious students. We believe a great education product should feel like a quiet, well-organized desk, not a noisy app. We build for the long hours, the late nights, and the careers being shaped.
-            </p>
+          <div className="grid md:grid-cols-2 gap-16 md:gap-24">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground mb-4">About Arth A.I</p>
+              <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6 tracking-tight text-balance">A workspace that understands commerce.</h2>
+              <p className="text-muted-foreground leading-relaxed text-balance">
+                Arth A.I is built for students who care about their craft. Tutoring, notes, documents, mind maps, focus, and career unified, calm, intelligent. It is not an AI wrapper. It is a long-session companion designed for the way commerce is actually studied in India.
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground mb-4">About Arth Minds</p>
+              <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6 tracking-tight text-balance">The studio behind Arth.</h2>
+              <p className="text-muted-foreground leading-relaxed text-balance">
+                Arth Minds designs intelligent tools for ambitious students. We believe a great education product should feel like a quiet, well-organized desk, not a noisy app. We build for the long hours, the late nights, and the careers being shaped.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -217,18 +245,24 @@ export default function Landing() {
 
       {/* CTA */}
       <section className="border-t hairline">
-        <div className="container py-24 md:py-32 text-center max-w-3xl">
-          <GraduationCap className="h-7 w-7 text-primary mx-auto mb-6" strokeWidth={1.5} />
-          <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight text-balance">
-            Your future self is already studying.
-          </h2>
-          <p className="mt-6 text-muted-foreground text-balance max-w-xl mx-auto">
-            Join the commerce students building their craft on Arth.
-          </p>
-          <div className="mt-10 flex justify-center">
-            <Button asChild size="lg" className="h-12 px-7 bg-primary text-primary-foreground hover:bg-primary/90 shadow-[var(--shadow-elegant)]">
-              <Link to="/auth?mode=signup">Get your Arth ID <ArrowRight className="h-4 w-4" /></Link>
-            </Button>
+        <div className="relative">
+          <div className="absolute inset-0 -z-10">
+            <img src={rotundaImg.url} alt="" loading="lazy" width={1600} height={1100} className="h-full w-full object-cover opacity-30" />
+            <div className="absolute inset-0 bg-gradient-to-b from-background via-background/80 to-background" />
+          </div>
+          <div className="container py-32 md:py-44 text-center max-w-3xl mx-auto">
+            <GraduationCap className="h-7 w-7 text-primary mx-auto mb-6" strokeWidth={1.5} />
+            <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight text-balance">
+              Your future self is already studying.
+            </h2>
+            <p className="mt-6 text-muted-foreground text-balance max-w-xl mx-auto">
+              Join the commerce students building their craft on Arth.
+            </p>
+            <div className="mt-10 flex justify-center">
+              <Button asChild size="lg" className="h-12 px-7 bg-primary text-primary-foreground hover:bg-primary/90 shadow-[var(--shadow-elegant)]">
+                <Link to="/auth?mode=signup">Get your Arth ID <ArrowRight className="h-4 w-4" /></Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
