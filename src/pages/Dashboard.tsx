@@ -53,7 +53,7 @@ export default function Dashboard() {
       <div className="grid sm:grid-cols-3 gap-px bg-border/60 border hairline rounded-xl overflow-hidden mb-12">
         <Stat icon={Flame} label="Current streak" value="1" unit="day" hint="Keep the rhythm." tint="text-secondary" />
         <Stat icon={Clock3} label="Focused today" value="0" unit="min" hint="Start a session." />
-        <Stat icon={Target} label="Career goal" value={profile?.career_goal || "—"} hint={profile?.career_goal ? "View roadmap" : "Set in settings"} to="/app/career" />
+        <Stat icon={Target} label="Career goal" value={profile?.career_goal || "Not set"} hint={profile?.career_goal ? "View roadmap" : "Set in settings"} to="/app/career" />
       </div>
 
       {/* Quick access */}
