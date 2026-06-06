@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { ARTH } from "@/lib/brand";
 import logoAsset from "@/assets/arth-logo.asset.json";
-import heroImg from "@/assets/hero-skyline.jpg.asset.json";
+import heroImg from "@/assets/hero-ledger.jpg.asset.json";
 import deskImg from "@/assets/desk-night.jpg.asset.json";
 import libraryImg from "@/assets/library-dawn.jpg.asset.json";
 import rotundaImg from "@/assets/rotunda-stair.jpg.asset.json";
@@ -101,14 +101,21 @@ export default function Landing() {
             <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border hairline shadow-[var(--shadow-elegant)]">
               <img
                 src={heroImg.url}
-                alt="A commerce student looking toward a financial district skyline at golden hour"
-                width={1600} height={1280}
+                alt="An illuminated ledger on a high floor desk with a hazy financial skyline beyond the glass"
+                width={1024} height={1024}
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+              {/* Floating Arth A.I emblem */}
+              <div className="absolute top-5 left-5 flex items-center gap-2 rounded-full bg-background/40 backdrop-blur-md border hairline px-3 py-1.5">
+                <span className="relative h-5 w-5 rounded-full overflow-hidden ring-1 ring-border">
+                  <img src={logoAsset.url} alt="" className="absolute inset-0 h-full w-full object-cover scale-110" />
+                </span>
+                <span className="font-display text-[11px] tracking-tight text-foreground/90">Arth A.I</span>
+              </div>
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground">Chapter 01</p>
-                <p className="font-display text-sm mt-1 text-foreground/90">The view from the top floor.</p>
+                <p className="font-display text-sm mt-1 text-foreground/90">A ledger, a skyline, a future being written.</p>
               </div>
             </div>
           </motion.div>
