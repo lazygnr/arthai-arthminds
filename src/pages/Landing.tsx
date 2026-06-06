@@ -10,7 +10,7 @@ import libraryImg from "@/assets/library-dawn.jpg.asset.json";
 import ctaImg from "@/assets/cta-arth-id.png.asset.json";
 import {
   ArrowRight, Sparkles, Brain, Notebook, Network, TimerReset,
-  Briefcase, Newspaper, FileText, Map, GraduationCap, Linkedin, Instagram, Mail,
+  Briefcase, Newspaper, FileText, Map, Linkedin, Instagram, Mail,
 } from "lucide-react";
 
 const modules = [
