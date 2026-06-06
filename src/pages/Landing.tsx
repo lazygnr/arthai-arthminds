@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { ARTH } from "@/lib/brand";
 import logoAsset from "@/assets/arth-logo.asset.json";
-import heroImg from "@/assets/hero-arth-id.png.asset.json";
+import heroImg from "@/assets/hero-logo-3d.png.asset.json";
 import deskImg from "@/assets/desk-night.jpg.asset.json";
 import libraryImg from "@/assets/library-dawn.jpg.asset.json";
 import rotundaImg from "@/assets/rotunda-stair.jpg.asset.json";
@@ -101,14 +101,14 @@ export default function Landing() {
             <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border hairline shadow-[var(--shadow-elegant)] bg-black">
               <img
                 src={heroImg.url}
-                alt="The Arth A.I identity card floating among study modules: Notes, Mind Maps, Career Roadmaps, Finance News, PDF Intelligence, Study Streaks"
-                width={1024} height={1536}
+                alt="The Arth A.I emblem rendered in 3D with teal circuitry and amber highlights on a cinematic pedestal"
+                width={1024} height={1365}
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/20 pointer-events-none" />
               <div className="absolute inset-x-0 bottom-0 p-6">
-                <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground">Your Arth ID</p>
-                <p className="font-display text-sm mt-1 text-foreground/90">One identity. One workspace. Built for commerce.</p>
+                <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground">The Emblem</p>
+                <p className="font-display text-sm mt-1 text-foreground/90">Arth, made in light and circuitry.</p>
               </div>
             </div>
           </motion.div>
