@@ -7,10 +7,10 @@ import logoAsset from "@/assets/arth-logo.asset.json";
 import heroImg from "@/assets/hero-logo-3d.png.asset.json";
 import deskImg from "@/assets/desk-night.jpg.asset.json";
 import libraryImg from "@/assets/library-dawn.jpg.asset.json";
-import rotundaImg from "@/assets/rotunda-stair.jpg.asset.json";
+import ctaImg from "@/assets/cta-arth-id.png.asset.json";
 import {
   ArrowRight, Sparkles, Brain, Notebook, Network, TimerReset,
-  Briefcase, Newspaper, FileText, Map, GraduationCap, Linkedin, Instagram, Mail,
+  Briefcase, Newspaper, FileText, Map, Linkedin, Instagram, Mail,
 } from "lucide-react";
 
 const modules = [
@@ -244,24 +244,29 @@ export default function Landing() {
       </section>
 
       {/* CTA */}
-      <section className="border-t hairline">
-        <div className="relative">
-          <div className="absolute inset-0 -z-10">
-            <img src={rotundaImg.url} alt="" loading="lazy" width={1600} height={1100} className="h-full w-full object-cover opacity-30" />
-            <div className="absolute inset-0 bg-gradient-to-b from-background via-background/80 to-background" />
-          </div>
-          <div className="container py-32 md:py-44 text-center max-w-3xl mx-auto">
-            <GraduationCap className="h-7 w-7 text-primary mx-auto mb-6" strokeWidth={1.5} />
-            <h2 className="font-display text-4xl md:text-6xl font-semibold tracking-tight text-balance">
-              Your future self is already studying.
-            </h2>
-            <p className="mt-6 text-muted-foreground text-balance max-w-xl mx-auto">
-              Join the commerce students building their craft on Arth.
-            </p>
-            <div className="mt-10 flex justify-center">
-              <Button asChild size="lg" className="h-12 px-7 bg-primary text-primary-foreground hover:bg-primary/90 shadow-[var(--shadow-elegant)]">
-                <Link to="/auth?mode=signup">Get your Arth ID <ArrowRight className="h-4 w-4" /></Link>
-              </Button>
+      <section className="border-t hairline bg-black">
+        <div className="container py-24 md:py-32">
+          <div className="relative rounded-3xl overflow-hidden border hairline">
+            <img
+              src={ctaImg.url}
+              alt="A floating glass Arth A.I identity card surrounded by modules: Notes, Mind Maps, Career Roadmaps, Finance News, PDF Intelligence, Study Streaks"
+              loading="lazy"
+              width={1376} height={774}
+              className="w-full h-auto block"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 p-8 md:p-14 text-center">
+              <h2 className="font-display text-3xl md:text-5xl font-semibold tracking-tight text-balance text-white">
+                Think Arth. Think Ahead.
+              </h2>
+              <p className="mt-4 text-white/70 text-balance max-w-xl mx-auto">
+                Get your Arth ID in simple clicks.
+              </p>
+              <div className="mt-8 flex justify-center">
+                <Button asChild size="lg" className="h-12 px-7 bg-primary text-primary-foreground hover:bg-primary/90 shadow-[var(--shadow-elegant)]">
+                  <Link to="/auth?mode=signup">Get your Arth ID <ArrowRight className="h-4 w-4" /></Link>
+                </Button>
+              </div>
             </div>
           </div>
         </div>
