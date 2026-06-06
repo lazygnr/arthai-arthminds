@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { ARTH } from "@/lib/brand";
 import logoAsset from "@/assets/arth-logo.asset.json";
-import heroImg from "@/assets/hero-ledger.jpg.asset.json";
+import heroImg from "@/assets/hero-arth-id.png.asset.json";
 import deskImg from "@/assets/desk-night.jpg.asset.json";
 import libraryImg from "@/assets/library-dawn.jpg.asset.json";
 import rotundaImg from "@/assets/rotunda-stair.jpg.asset.json";
@@ -73,7 +73,7 @@ export default function Landing() {
               <span className="text-muted-foreground/70">Think Ahead.</span>
             </h1>
             <p className="mt-8 text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed text-balance">
-              The personal intelligence platform built exclusively for commerce students in India from B.Com semesters to CA articleship and MBA placements.
+              Get your Arth ID in simple clicks. The personal intelligence platform built exclusively for commerce students in India.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="h-12 px-6 bg-primary text-primary-foreground hover:bg-primary/90 shadow-[var(--shadow-elegant)]">
@@ -98,24 +98,17 @@ export default function Landing() {
             initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: 0.1 }}
             className="lg:col-span-5 relative"
           >
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border hairline shadow-[var(--shadow-elegant)]">
+            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border hairline shadow-[var(--shadow-elegant)] bg-black">
               <img
                 src={heroImg.url}
-                alt="An illuminated ledger on a high floor desk with a hazy financial skyline beyond the glass"
-                width={1024} height={1024}
+                alt="The Arth A.I identity card floating among study modules: Notes, Mind Maps, Career Roadmaps, Finance News, PDF Intelligence, Study Streaks"
+                width={1024} height={1536}
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-              {/* Floating Arth A.I emblem */}
-              <div className="absolute top-5 left-5 flex items-center gap-2 rounded-full bg-background/40 backdrop-blur-md border hairline px-3 py-1.5">
-                <span className="relative h-5 w-5 rounded-full overflow-hidden ring-1 ring-border">
-                  <img src={logoAsset.url} alt="" className="absolute inset-0 h-full w-full object-cover scale-110" />
-                </span>
-                <span className="font-display text-[11px] tracking-tight text-foreground/90">Arth A.I</span>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent pointer-events-none" />
               <div className="absolute inset-x-0 bottom-0 p-6">
-                <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground">Chapter 01</p>
-                <p className="font-display text-sm mt-1 text-foreground/90">A ledger, a skyline, a future being written.</p>
+                <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground">Your Arth ID</p>
+                <p className="font-display text-sm mt-1 text-foreground/90">One identity. One workspace. Built for commerce.</p>
               </div>
             </div>
           </motion.div>
