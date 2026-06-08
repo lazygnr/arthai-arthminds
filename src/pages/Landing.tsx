@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { ARTH } from "@/lib/brand";
+import { SiteFooter } from "@/components/SiteFooter";
 import logoAsset from "@/assets/arth-logo.asset.json";
 import heroImg from "@/assets/hero-logo-3d.png.asset.json";
 import deskImg from "@/assets/desk-night.jpg.asset.json";
@@ -10,7 +11,7 @@ import libraryImg from "@/assets/library-dawn.jpg.asset.json";
 import ctaImg from "@/assets/cta-arth-id.png.asset.json";
 import {
   ArrowRight, Sparkles, Brain, Notebook, Network, TimerReset,
-  Briefcase, Newspaper, FileText, Map, Linkedin, Instagram, Mail,
+  Briefcase, Newspaper, FileText, Map, Linkedin,
 } from "lucide-react";
 
 const modules = [
