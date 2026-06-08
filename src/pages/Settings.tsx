@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 
 const personalities = [
@@ -19,12 +20,16 @@ export default function Settings() {
   const [personality, setPersonality] = useState(profile?.ai_personality || "mentor");
   const [instructions, setInstructions] = useState(profile?.ai_custom_instructions || "");
   const [career, setCareer] = useState(profile?.career_goal || "");
+  const [aiTraining, setAiTraining] = useState<boolean>(() => {
+    try { return localStorage.getItem("arth.ai.training.optin") === "true"; } catch { return false; }
+  });
 
   const save = async () => {
     if (!user) return;
     await supabase.from("profiles").update({
       ai_personality: personality, ai_custom_instructions: instructions, career_goal: career,
     }).eq("id", user.id);
+    try { localStorage.setItem("arth.ai.training.optin", aiTraining ? "true" : "false"); } catch { /* noop */ }
     await refreshProfile();
     toast.success("Saved");
   };
@@ -58,6 +63,18 @@ export default function Settings() {
         <h2 className="font-display text-lg font-semibold mb-1">Career goal</h2>
         <Label className="sr-only">Career goal</Label>
         <Input value={career} onChange={(e) => setCareer(e.target.value)} placeholder="e.g. Chartered Accountant" />
+      </section>
+
+      <section className="rounded-2xl border border-border/60 bg-card p-6 mb-6">
+        <div className="flex items-start justify-between gap-6">
+          <div className="min-w-0">
+            <h2 className="font-display text-lg font-semibold mb-1">Contribute anonymized data to improve Arth A.I</h2>
+            <p className="text-sm text-muted-foreground">
+              Private user content is not used to train AI systems without your explicit consent. This setting is off by default.
+            </p>
+          </div>
+          <Switch checked={aiTraining} onCheckedChange={setAiTraining} />
+        </div>
       </section>
 
       <Button onClick={save} className="bg-gradient-to-r from-primary to-secondary text-primary-foreground">Save preferences</Button>

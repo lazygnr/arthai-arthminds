@@ -10,7 +10,7 @@ import deskImg from "@/assets/desk-night.jpg.asset.json";
 import libraryImg from "@/assets/library-dawn.jpg.asset.json";
 import ctaImg from "@/assets/cta-arth-id.png.asset.json";
 import {
-  ArrowRight, Sparkles, Brain, Notebook, Network, TimerReset,
+  ArrowRight, Brain, Notebook, Network, TimerReset,
   Briefcase, Newspaper, FileText, Map, Linkedin,
 } from "lucide-react";
 
