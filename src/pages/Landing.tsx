@@ -3,14 +3,15 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { ARTH } from "@/lib/brand";
+import { SiteFooter } from "@/components/SiteFooter";
 import logoAsset from "@/assets/arth-logo.asset.json";
 import heroImg from "@/assets/hero-logo-3d.png.asset.json";
 import deskImg from "@/assets/desk-night.jpg.asset.json";
 import libraryImg from "@/assets/library-dawn.jpg.asset.json";
 import ctaImg from "@/assets/cta-arth-id.png.asset.json";
 import {
-  ArrowRight, Sparkles, Brain, Notebook, Network, TimerReset,
-  Briefcase, Newspaper, FileText, Map, Linkedin, Instagram, Mail,
+  ArrowRight, Brain, Notebook, Network, TimerReset,
+  Briefcase, Newspaper, FileText, Map, Linkedin,
 } from "lucide-react";
 
 const modules = [
@@ -272,48 +273,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t hairline">
-        <div className="container py-12 grid sm:grid-cols-2 md:grid-cols-4 gap-10">
-          <div>
-            <Logo size="sm" />
-            <p className="mt-4 text-xs text-muted-foreground leading-relaxed">
-              The personal intelligence platform for commerce students.<br />
-              Built by Arth Minds, in India.
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-3">Platform</p>
-            <ul className="space-y-2 text-sm">
-              <li><a href="#platform" className="text-foreground/80 hover:text-foreground">Modules</a></li>
-              <li><a href="#manifesto" className="text-foreground/80 hover:text-foreground">Manifesto</a></li>
-              <li><Link to="/auth?mode=signup" className="text-foreground/80 hover:text-foreground">Get Arth ID</Link></li>
-            </ul>
-          </div>
-          <div>
-            <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-3">Studio</p>
-            <ul className="space-y-2 text-sm">
-              <li><a href="#studio" className="text-foreground/80 hover:text-foreground">About Arth Minds</a></li>
-              <li><a href="#team" className="text-foreground/80 hover:text-foreground">Arthitects</a></li>
-            </ul>
-          </div>
-          <div>
-            <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-3">Connect</p>
-            <ul className="space-y-2 text-sm">
-              <li><a href={`mailto:${ARTH.email}`} className="inline-flex items-center gap-2 text-foreground/80 hover:text-foreground"><Mail className="h-3.5 w-3.5" strokeWidth={1.75} /> {ARTH.email}</a></li>
-              <li><a href={ARTH.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-foreground/80 hover:text-foreground"><Instagram className="h-3.5 w-3.5" strokeWidth={1.75} /> @arth.ai.ig</a></li>
-              <li><a href={ARTH.founder.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-foreground/80 hover:text-foreground"><Linkedin className="h-3.5 w-3.5" strokeWidth={1.75} /> Gagan</a></li>
-              <li><a href={ARTH.network.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-foreground/80 hover:text-foreground"><Linkedin className="h-3.5 w-3.5" strokeWidth={1.75} /> Suhas</a></li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t hairline">
-          <div className="container py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p className="text-xs text-muted-foreground font-mono">© {new Date().getFullYear()} Arth Minds · Think Arth. Think Ahead.</p>
-            <p className="text-xs text-muted-foreground font-mono inline-flex items-center gap-2"><Sparkles className="h-3 w-3 text-primary" /> Arth A.I</p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

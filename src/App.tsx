@@ -15,6 +15,12 @@ import SettingsPage from "./pages/Settings.tsx";
 import ComingSoon from "./pages/ComingSoon.tsx";
 import { AuthProvider } from "@/lib/auth";
 import NotFound from "./pages/NotFound.tsx";
+import Terms from "./pages/legal/Terms.tsx";
+import Privacy from "./pages/legal/Privacy.tsx";
+import CookiesPage from "./pages/legal/Cookies.tsx";
+import Community from "./pages/legal/Community.tsx";
+import Trust from "./pages/legal/Trust.tsx";
+import { CookieConsent } from "@/components/CookieConsent";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +35,11 @@ const App = () => (
             <Route path="/" element={<Landing />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/onboarding" element={<Onboarding />} />
+            <Route path="/legal/terms" element={<Terms />} />
+            <Route path="/legal/privacy" element={<Privacy />} />
+            <Route path="/legal/cookies" element={<CookiesPage />} />
+            <Route path="/legal/community" element={<Community />} />
+            <Route path="/legal/trust" element={<Trust />} />
             <Route path="/app" element={<AppShell />}>
               <Route index element={<Dashboard />} />
               <Route path="ai" element={<ArthAI />} />
@@ -44,6 +55,7 @@ const App = () => (
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <CookieConsent />
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>
