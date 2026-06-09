@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { ARTH } from "@/lib/brand";
 import { SiteFooter } from "@/components/SiteFooter";
+import { FoundersGrid } from "@/components/FoundersGrid";
 import logoAsset from "@/assets/arth-logo.asset.json";
 import heroImg from "@/assets/hero-logo-3d.png.asset.json";
 import deskImg from "@/assets/desk-night.jpg.asset.json";
@@ -11,7 +12,7 @@ import libraryImg from "@/assets/library-dawn.jpg.asset.json";
 import ctaImg from "@/assets/cta-arth-id.png.asset.json";
 import {
   ArrowRight, Brain, Notebook, Network, TimerReset,
-  Briefcase, Newspaper, FileText, Map, Linkedin,
+  Briefcase, Newspaper, FileText, Map,
 } from "lucide-react";
 
 const modules = [
@@ -212,7 +213,6 @@ export default function Landing() {
             <h2 className="font-display text-3xl md:text-5xl font-semibold tracking-tight text-balance">The people building Arth.</h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4 mb-10">
           <FoundersGrid />
           <div className="mt-10" />
 
