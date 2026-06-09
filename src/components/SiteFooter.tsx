@@ -35,8 +35,8 @@ export function SiteFooter() {
         <div>
           <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-3">Studio</p>
           <ul className="space-y-2 text-sm">
-            <li><a href="/#studio" className="text-foreground/80 hover:text-foreground">About Arth Minds</a></li>
-            <li><a href="/#team" className="text-foreground/80 hover:text-foreground">Arthitects</a></li>
+            <li><Link to="/about" className="text-foreground/80 hover:text-foreground">About Arth Minds</Link></li>
+            <li><Link to="/about#team" className="text-foreground/80 hover:text-foreground">Arthitects</Link></li>
             <li><Link to="/legal/trust" className="text-foreground/80 hover:text-foreground">Trust Center</Link></li>
           </ul>
         </div>
