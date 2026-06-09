@@ -5,9 +5,12 @@ import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Logo } from "@/components/Logo";
+import { Emblem } from "@/components/Emblem";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
+import { ShieldCheck } from "lucide-react";
 
 export default function Auth() {
   const [params] = useSearchParams();
@@ -16,10 +19,17 @@ export default function Auth() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
+  const [terms, setTerms] = useState(false);
+  const [personalize, setPersonalize] = useState(true);
+  const [memory, setMemory] = useState(true);
   const nav = useNavigate();
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (mode === "signup" && !terms) {
+      toast.error("Please accept the Terms of Use and Privacy Policy to continue.");
+      return;
+    }
     setLoading(true);
     try {
       if (mode === "signup") {
@@ -28,6 +38,10 @@ export default function Auth() {
           options: { emailRedirectTo: window.location.origin, data: { full_name: name } },
         });
         if (error) throw error;
+        try {
+          localStorage.setItem("arth.consent.personalization", personalize ? "true" : "false");
+          localStorage.setItem("arth.consent.memory", memory ? "true" : "false");
+        } catch { /* noop */ }
         toast.success("Welcome to Arth. Let's set up your space.");
         nav("/onboarding");
       } else {
@@ -51,7 +65,8 @@ export default function Auth() {
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
         className="w-full max-w-md glass rounded-2xl p-8">
         <div className="flex flex-col items-center text-center mb-8">
-          <Logo />
+          <Emblem size={48} />
+          <div className="mt-3"><Logo /></div>
           <p className="mt-3 text-sm text-muted-foreground font-mono">Your 24/7 Commerce Mentor</p>
         </div>
 
@@ -75,6 +90,27 @@ export default function Auth() {
           </Button>
         </form>
 
+        {mode === "signup" && (
+          <section aria-label="Trust and consent" className="mt-6 rounded-xl border hairline bg-card/40 p-4">
+            <div className="flex items-center gap-2 mb-3">
+              <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+              <p className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground">Trust & Consent</p>
+            </div>
+            <ConsentRow checked={terms} onChange={setTerms} required label={
+              <>I agree to the <Link to="/legal/terms" className="text-foreground hover:underline">Terms of Use</Link> and <Link to="/legal/privacy" className="text-foreground hover:underline">Privacy Policy</Link>.</>
+            } />
+            <ConsentRow checked={personalize} onChange={setPersonalize} label={
+              <>Allow Arth A.I to personalize my experience using my activity and preferences.</>
+            } />
+            <ConsentRow checked={memory} onChange={setMemory} label={
+              <>Allow Arth A.I to remember information that helps improve future conversations.</>
+            } />
+            <p className="mt-3 text-[11px] text-muted-foreground leading-relaxed">
+              You remain in control of your information. Memory and personalization can be modified or removed at any time in Settings.
+            </p>
+          </section>
+        )}
+
         <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground">
           <div className="h-px flex-1 bg-border" /> or <div className="h-px flex-1 bg-border" />
         </div>
@@ -89,5 +125,17 @@ export default function Auth() {
         <p className="mt-4 text-center text-xs text-muted-foreground"><Link to="/" className="hover:text-foreground">← Back home</Link></p>
       </motion.div>
     </main>
+  );
+}
+
+function ConsentRow({ checked, onChange, label, required }:
+  { checked: boolean; onChange: (v: boolean) => void; label: React.ReactNode; required?: boolean }) {
+  return (
+    <label className="flex items-start gap-3 py-1.5 cursor-pointer">
+      <Checkbox checked={checked} onCheckedChange={(v) => onChange(Boolean(v))} className="mt-0.5" />
+      <span className="text-xs leading-relaxed text-foreground/85">
+        {label} {required && <span className="text-primary">*</span>}
+      </span>
+    </label>
   );
 }
