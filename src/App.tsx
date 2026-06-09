@@ -20,6 +20,7 @@ import Privacy from "./pages/legal/Privacy.tsx";
 import CookiesPage from "./pages/legal/Cookies.tsx";
 import Community from "./pages/legal/Community.tsx";
 import Trust from "./pages/legal/Trust.tsx";
+import About from "./pages/About.tsx";
 import { CookieConsent } from "@/components/CookieConsent";
 
 const queryClient = new QueryClient();
@@ -40,6 +41,7 @@ const App = () => (
             <Route path="/legal/cookies" element={<CookiesPage />} />
             <Route path="/legal/community" element={<Community />} />
             <Route path="/legal/trust" element={<Trust />} />
+            <Route path="/about" element={<About />} />
             <Route path="/app" element={<AppShell />}>
               <Route index element={<Dashboard />} />
               <Route path="ai" element={<ArthAI />} />

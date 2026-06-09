@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Send, Sparkles, Trash2 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import { Emblem } from "@/components/Emblem";
 
 type Msg = { role: "user" | "assistant"; content: string };
 const KEY = "arth.chat.history";
@@ -113,13 +115,44 @@ export default function ArthAI() {
       <div className="flex-1 overflow-y-auto">
         <div className="max-w-3xl mx-auto px-4 md:px-6 py-8">
           {messages.length === 0 ? (
-            <div className="text-center py-16">
-              <h1 className="font-display text-3xl md:text-4xl font-semibold mb-2">How can I help, {(profile?.full_name || "friend").split(" ")[0]}?</h1>
-              <p className="text-muted-foreground mb-8">Tutoring, notes, plans, and answers for commerce.</p>
-              <div className="grid sm:grid-cols-2 gap-2 max-w-xl mx-auto">
-                {suggestions.map((s) => (
-                  <button key={s} onClick={() => send(s)} className="text-left text-sm rounded-xl border border-border/60 bg-card p-3 hover:bg-card/70 transition-colors">{s}</button>
-                ))}
+            <div className="py-10 md:py-14">
+              <div className="flex flex-col items-center text-center mb-10">
+                <Emblem size={72} />
+                <h1 className="mt-6 font-display text-3xl md:text-4xl font-semibold tracking-tight text-balance">
+                  Welcome to Arth A.I
+                </h1>
+                <p className="mt-2 text-base md:text-lg text-foreground/80">Your personal commerce mentor.</p>
+              </div>
+
+              <div className="max-w-xl mx-auto rounded-2xl border hairline bg-card/60 backdrop-blur p-6 md:p-7 text-center">
+                <p className="text-sm md:text-[15px] text-foreground/85 leading-relaxed">
+                  I can help you learn concepts, generate notes, analyze documents, prepare for exams, explore careers, and stay updated with business and finance.
+                </p>
+                <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+                  Create your Arth ID to personalize your experience and unlock a smarter learning journey.
+                </p>
+                <div className="mt-6 flex flex-col sm:flex-row gap-2 justify-center">
+                  {!profile && (
+                    <Button asChild className="bg-gradient-to-r from-primary to-secondary text-primary-foreground">
+                      <Link to="/auth?mode=signup">Create Arth ID</Link>
+                    </Button>
+                  )}
+                  <Button variant="outline" className="border-border/60" onClick={() => document.querySelector<HTMLTextAreaElement>("textarea")?.focus()}>
+                    {profile ? "Start a conversation" : "Continue as Guest"}
+                  </Button>
+                  <Button variant="ghost" asChild>
+                    <Link to="/about">Learn More</Link>
+                  </Button>
+                </div>
+              </div>
+
+              <div className="mt-10">
+                <p className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground text-center mb-3">Try asking</p>
+                <div className="grid sm:grid-cols-2 gap-2 max-w-xl mx-auto">
+                  {suggestions.map((s) => (
+                    <button key={s} onClick={() => send(s)} className="text-left text-sm rounded-xl border border-border/60 bg-card p-3 hover:bg-card/70 transition-colors">{s}</button>
+                  ))}
+                </div>
               </div>
             </div>
           ) : (

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { ARTH } from "@/lib/brand";
 import { SiteFooter } from "@/components/SiteFooter";
+import { FoundersGrid } from "@/components/FoundersGrid";
 import logoAsset from "@/assets/arth-logo.asset.json";
 import heroImg from "@/assets/hero-logo-3d.png.asset.json";
 import deskImg from "@/assets/desk-night.jpg.asset.json";
@@ -11,7 +12,7 @@ import libraryImg from "@/assets/library-dawn.jpg.asset.json";
 import ctaImg from "@/assets/cta-arth-id.png.asset.json";
 import {
   ArrowRight, Brain, Notebook, Network, TimerReset,
-  Briefcase, Newspaper, FileText, Map, Linkedin,
+  Briefcase, Newspaper, FileText, Map,
 } from "lucide-react";
 
 const modules = [
@@ -212,23 +213,8 @@ export default function Landing() {
             <h2 className="font-display text-3xl md:text-5xl font-semibold tracking-tight text-balance">The people building Arth.</h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4 mb-10">
-            {[ARTH.founder, ARTH.network].map((p) => (
-              <a key={p.name} href={p.linkedin} target="_blank" rel="noreferrer"
-                 className="group glass rounded-2xl p-6 flex items-center justify-between gap-4 hover:bg-card/70 transition-colors">
-                <div className="flex items-center gap-4 min-w-0">
-                  <div className="grid h-14 w-14 place-items-center rounded-xl bg-muted font-display font-semibold text-foreground text-lg shrink-0">
-                    {p.name.split(" ").map(n => n[0]).slice(0, 2).join("")}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-display font-semibold truncate">{p.name}</div>
-                    <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider">{p.role}</div>
-                  </div>
-                </div>
-                <Linkedin className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" strokeWidth={1.75} />
-              </a>
-            ))}
-          </div>
+          <FoundersGrid />
+          <div className="mt-10" />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             {ARTH.arthitects.map((n) => (
