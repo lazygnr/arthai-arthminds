@@ -10,8 +10,10 @@ import {
 } from "@/components/ui/sidebar";
 import {
   Sparkles, Notebook, Network, TimerReset, Briefcase, Newspaper, CalendarDays,
-  Settings, LayoutGrid, Brain, LogOut, FileText, Map, MessageCircle,
+  Settings, LayoutGrid, Brain, LogOut, FileText, MessageCircle, IdCard, Clock,
 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useState } from "react";
 
 const navGroups = [
   {
@@ -36,6 +38,7 @@ const navGroups = [
   {
     label: "Personal",
     items: [
+      { to: "/app/me", label: "My Arth ID", icon: IdCard },
       { to: "/app/memory", label: "Memory", icon: Brain },
       { to: "/app/settings", label: "Settings", icon: Settings },
     ],
@@ -101,6 +104,11 @@ function AppSidebar() {
 export default function AppShell() {
   const { user, profile, loading } = useAuth();
   const nav = useNavigate();
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     if (loading) return;
@@ -118,8 +126,17 @@ export default function AppShell() {
           <header className="h-12 border-b hairline flex items-center gap-3 px-3 sticky top-0 z-30 bg-background/80 backdrop-blur-xl">
             <SidebarTrigger className="h-7 w-7" />
             <div className="text-xs font-mono text-muted-foreground/60 tracking-wider uppercase">Arth · Workspace</div>
-            <div className="ml-auto inline-flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground/60">
-              <Sparkles className="h-3 w-3 text-primary" /> Think Arth. Think Ahead.
+            <div className="ml-auto inline-flex items-center gap-3">
+              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border hairline px-2 py-1 text-[10px] font-mono text-muted-foreground">
+                <Clock className="h-3 w-3 text-primary" />
+                {now.toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" })}
+              </span>
+              <Link to="/app/me" className="hidden md:inline-flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground/80 hover:text-foreground">
+                {profile?.arth_id ? `@${profile.arth_id}.arth` : "Arth ID"}
+              </Link>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground/60">
+                <Sparkles className="h-3 w-3 text-primary" /> Think Arth.
+              </span>
             </div>
           </header>
           <main className="flex-1 min-w-0">
