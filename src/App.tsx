@@ -21,6 +21,11 @@ import CookiesPage from "./pages/legal/Cookies.tsx";
 import Community from "./pages/legal/Community.tsx";
 import Trust from "./pages/legal/Trust.tsx";
 import About from "./pages/About.tsx";
+import Timer from "./pages/Timer.tsx";
+import Me from "./pages/Me.tsx";
+import BlogIndex from "./pages/blog/BlogIndex.tsx";
+import BlogPost from "./pages/blog/BlogPost.tsx";
+import AdminBlog from "./pages/blog/AdminBlog.tsx";
 import { CookieConsent } from "@/components/CookieConsent";
 
 const queryClient = new QueryClient();
@@ -42,15 +47,19 @@ const App = () => (
             <Route path="/legal/community" element={<Community />} />
             <Route path="/legal/trust" element={<Trust />} />
             <Route path="/about" element={<About />} />
+            <Route path="/blog" element={<BlogIndex />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/app" element={<AppShell />}>
               <Route index element={<Dashboard />} />
               <Route path="ai" element={<ArthAI />} />
               <Route path="notes" element={<Notes />} />
               <Route path="memory" element={<Memory />} />
               <Route path="settings" element={<SettingsPage />} />
+              <Route path="me" element={<Me />} />
+              <Route path="timer" element={<Timer />} />
+              <Route path="admin/blog" element={<AdminBlog />} />
               <Route path="documents" element={<ComingSoon title="Document Intelligence" hint="Upload PDFs, DOCX, PPT. Summarize, Q&A, extract." />} />
               <Route path="mindmaps" element={<ComingSoon title="Mind Maps" hint="Generate interactive maps from any topic." />} />
-              <Route path="timer" element={<ComingSoon title="Focus Timer" hint="Pomodoro, deep work, ambient audio." />} />
               <Route path="career" element={<ComingSoon title="Career Hub" hint="Roadmaps, resume builder, calculators." />} />
               <Route path="news" element={<ComingSoon title="Commerce News" hint="Editorial briefings, explained simply." />} />
               <Route path="events" element={<ComingSoon title="Events" hint="Workshops, seminars, job fairs." />} />
