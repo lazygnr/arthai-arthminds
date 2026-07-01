@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { ARTH } from "@/lib/brand";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FoundersGrid } from "@/components/FoundersGrid";
+import { LandingChatPreview } from "@/components/LandingChatPreview";
 import logoAsset from "@/assets/arth-logo.asset.json";
 import heroImg from "@/assets/hero-logo-3d.png.asset.json";
 import deskImg from "@/assets/desk-night.jpg.asset.json";
@@ -116,6 +117,9 @@ export default function Landing() {
           </motion.div>
         </div>
       </section>
+
+      {/* Arth AI intro + chat preview */}
+      <LandingChatPreview />
 
       {/* Manifesto / pillars */}
       <section id="manifesto" className="border-t hairline">
