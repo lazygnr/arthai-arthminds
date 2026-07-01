@@ -5,6 +5,7 @@ import { Logo } from "@/components/Logo";
 import { ARTH } from "@/lib/brand";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FoundersGrid } from "@/components/FoundersGrid";
+import { LandingChatPreview } from "@/components/LandingChatPreview";
 import logoAsset from "@/assets/arth-logo.asset.json";
 import heroImg from "@/assets/hero-logo-3d.png.asset.json";
 import deskImg from "@/assets/desk-night.jpg.asset.json";
