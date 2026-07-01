@@ -118,6 +118,9 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Arth AI intro + chat preview */}
+      <LandingChatPreview />
+
       {/* Manifesto / pillars */}
       <section id="manifesto" className="border-t hairline">
         <div className="container py-24 md:py-32">
