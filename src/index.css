@@ -6,52 +6,63 @@
 
 @layer base {
   :root {
-    /* Arth A.I. Editorial dark, teal + amber. */
-    --background: 180 10% 4%;          /* near-black with cool tint */
-    --foreground: 180 14% 96%;
+    /* Arth A.I. — calm editorial dark. Teal accent, amber reserved for signal. */
+    --background: 190 20% 5%;
+    --foreground: 180 12% 94%;
 
-    --surface: 185 12% 6%;
-    --card: 185 12% 8%;
-    --card-foreground: 180 14% 96%;
+    --surface: 190 18% 7%;
+    --card: 190 16% 8%;
+    --card-foreground: 180 12% 94%;
 
-    --popover: 185 14% 7%;
-    --popover-foreground: 180 14% 96%;
+    --popover: 190 18% 7%;
+    --popover-foreground: 180 12% 94%;
 
-    --primary: 178 62% 48%;            /* teal pulled from logo */
-    --primary-foreground: 185 30% 6%;
-    --primary-glow: 178 70% 60%;
+    --primary: 178 58% 52%;
+    --primary-foreground: 190 30% 6%;
+    --primary-glow: 178 65% 62%;
 
-    --secondary: 32 80% 60%;           /* amber pulled from logo */
-    --secondary-foreground: 185 30% 6%;
+    --secondary: 32 70% 62%;
+    --secondary-foreground: 190 30% 6%;
 
-    --muted: 185 10% 11%;
-    --muted-foreground: 180 6% 60%;
+    --muted: 190 12% 12%;
+    --muted-foreground: 190 6% 62%;
 
-    --accent: 178 62% 48%;
-    --accent-foreground: 185 30% 6%;
+    --accent: 178 58% 52%;
+    --accent-foreground: 190 30% 6%;
 
-    --destructive: 0 70% 55%;
-    --destructive-foreground: 180 14% 96%;
+    --destructive: 0 62% 55%;
+    --destructive-foreground: 180 12% 96%;
 
-    --border: 185 10% 14%;
-    --input: 185 10% 12%;
-    --ring: 178 62% 48%;
+    --border: 190 12% 13%;
+    --input: 190 12% 11%;
+    --ring: 178 58% 52%;
 
-    --radius: 0.75rem;
+    --radius: 0.625rem;
 
-    --sidebar-background: 185 14% 5%;
-    --sidebar-foreground: 180 8% 72%;
-    --sidebar-primary: 178 62% 48%;
-    --sidebar-primary-foreground: 185 30% 6%;
-    --sidebar-accent: 185 12% 10%;
-    --sidebar-accent-foreground: 180 14% 96%;
-    --sidebar-border: 185 10% 12%;
-    --sidebar-ring: 178 62% 48%;
+    --sidebar-background: 190 22% 5%;
+    --sidebar-foreground: 190 8% 70%;
+    --sidebar-primary: 178 58% 52%;
+    --sidebar-primary-foreground: 190 30% 6%;
+    --sidebar-accent: 190 14% 10%;
+    --sidebar-accent-foreground: 180 12% 94%;
+    --sidebar-border: 190 12% 12%;
+    --sidebar-ring: 178 58% 52%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(178 62% 48%), hsl(32 80% 60%));
-    --gradient-glow: radial-gradient(ellipse 80% 50% at 50% 0%, hsl(178 62% 48% / 0.14), transparent 70%);
-    --shadow-elegant: 0 30px 80px -30px hsl(178 62% 48% / 0.35);
-    --shadow-soft: 0 1px 0 hsl(180 14% 96% / 0.04) inset, 0 20px 40px -20px hsl(0 0% 0% / 0.6);
+    /* Reserved: use gradient sparingly. Prefer flat surfaces. */
+    --gradient-primary: linear-gradient(135deg, hsl(178 58% 52%), hsl(178 65% 62%));
+    --gradient-glow: radial-gradient(ellipse 60% 40% at 50% 0%, hsl(178 58% 52% / 0.08), transparent 70%);
+    --shadow-elegant: 0 24px 60px -32px hsl(0 0% 0% / 0.6);
+    --shadow-soft: 0 1px 0 hsl(180 12% 94% / 0.03) inset, 0 12px 32px -20px hsl(0 0% 0% / 0.5);
+
+    /* Motion tokens */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-fast: 140ms;
+    --dur-base: 220ms;
+    --dur-slow: 360ms;
+
+    /* Reading measure */
+    --measure: 68ch;
   }
 }
 
@@ -59,27 +70,58 @@
   * {
     @apply border-border;
   }
-  html { color-scheme: dark; }
+  html { color-scheme: dark; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'DM Sans', system-ui, sans-serif;
     font-feature-settings: "ss01", "cv01";
+    font-size: 15px;
+    line-height: 1.65;
   }
   h1, h2, h3, h4, .font-display {
     font-family: 'Space Grotesk', system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.022em;
+    line-height: 1.15;
   }
   .font-mono, code, pre {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  /* Selection + focus polish */
+  ::selection { background: hsl(var(--primary) / 0.28); color: hsl(var(--foreground)); }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring) / 0.7);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Scrollbar polish */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(190 12% 16%);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(190 12% 22%); background-clip: padding-box; border: 2px solid transparent; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer utilities {
   .glass {
-    background: hsl(185 12% 8% / 0.55);
-    backdrop-filter: blur(24px) saturate(140%);
-    -webkit-backdrop-filter: blur(24px) saturate(140%);
-    border: 1px solid hsl(180 14% 96% / 0.06);
+    background: hsl(190 16% 8% / 0.6);
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    border: 1px solid hsl(180 12% 94% / 0.05);
   }
   .gradient-text {
     background: var(--gradient-primary);
@@ -87,11 +129,23 @@
     background-clip: text;
     color: transparent;
   }
-  .hairline { border-color: hsl(180 14% 96% / 0.07); }
+  .hairline { border-color: hsl(180 12% 94% / 0.06); }
   .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+  .measure { max-width: var(--measure); }
+
+  /* Typography scale */
+  .text-display { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(2.25rem, 4.5vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em; }
+  .text-title   { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; }
+  .text-eyebrow { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: hsl(var(--muted-foreground) / 0.8); }
+
+  /* Motion helpers */
+  .transition-base { transition: all var(--dur-base) var(--ease-out); }
+  .transition-fast { transition: all var(--dur-fast) var(--ease-out); }
+
   .grain::before {
     content: '';
-    position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.03;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
