@@ -1,79 +1,53 @@
-# Arth A.I — Premium Realism & Trust Enhancement Pack
+# Arth AI — Premium Polish V1
 
-This is a large multi-area upgrade. Below is the proposed scope, sequencing, and what will ship in each batch so you can approve or trim before I start building. Existing design language, navigation, and branding stay intact — this is additive polish + one new CMS surface (Blog).
+This is a very large scope. To ship meaningful quality instead of thin coverage, I'll work in focused waves. Each wave is self-contained, ships something you can feel, and doesn't destabilize what already works. Pick the order or say "all in order" and I'll roll through them.
 
----
+## Wave 1 — Design system reset (foundation for everything else)
+The single highest-leverage change. Without this, later polish won't compound.
+- Tighten `index.css` tokens: calmer background, refined surface layers, hairline borders, one accent (electric blue), one warm text hierarchy
+- Typography scale: display / title / body / mono, generous line-height, readable measure (65–75ch)
+- Spacing scale + container widths for reading, chat, dashboard
+- Remove decorative gradients and heavy glass; keep glass as accent only
+- Motion tokens: durations, easings, `prefers-reduced-motion` respected globally
+- Focus ring, selection color, scrollbar polish
 
-## Batch 1 — Founders, About page & Logo system
-- Upload the two attached photos as CDN assets (Gagan, Suhas).
-- Add an **About** page (`/about`) with:
-  - Founder's Letter block ("When we started Arth Ai…").
-  - Two premium founder cards (glass surface, hairline border, soft elevation, hover lift) — photo, name, role (Founder & CAO / Co-Founder & CNM), LinkedIn icon link, short founder statement.
-  - Arthitects grid kept unchanged below.
-  - Credibility badge strip (Student First · Privacy Focused · Transparent AI · Built for Commerce Students).
-- Wire `/about` into header + footer (Studio column already references About Arth Minds).
-- **Emblem system**: lightweight `<Emblem />` component reused on Auth, Welcome, AI chat header, Trust Center, Memory, loading skeletons, empty states, notification bell, footer — used sparingly.
+## Wave 2 — App shell + Dashboard
+Make the post-login moment feel like a workspace, not a marketing page.
+- Refined sidebar: quieter labels, better active state, collapsed density
+- Header: greeting-aware time chip, Arth ID handle, command hint (⌘K placeholder)
+- New Dashboard: "Good morning, {name}", Today's Focus, Continue Learning, Recent Notes, Recent Documents, Recent Chats, Streak strip, Career progress — one calm column with restrained cards, not a grid of tiles
 
-## Batch 2 — Arth A.I welcome experience
-- On `ArthAI.tsx`, when there's no active conversation, render a centered emblem + welcome card:
-  - Headline: "Welcome to Arth A.I" / "Your personal commerce mentor."
-  - Full body copy from your brief (no mention of trial/beta).
-  - Three quick-action buttons: **Create Arth ID** → `/auth`, **Continue as Guest** → starts ephemeral chat, **Learn More** → `/about`.
-- Premium card styling matching current design tokens.
+## Wave 3 — Arth AI chat reading experience
+- Wider reading column, better paragraph rhythm, refined markdown (headings, lists, quotes, tables, callouts, code with syntax highlight + collapse, KaTeX math)
+- Message actions: copy, regenerate, pin
+- Conversation list: search, rename, pin, delete, group by recency
+- Streaming polish + subtle typing shimmer (AI Elements)
 
-## Batch 3 — Consent & Trust UX on Auth
-- Below Auth form: a Trust & Consent block with three controls:
-  1. Required: "I agree to the Terms of Use and Privacy Policy" (submit disabled until checked).
-  2. Optional: Personalization consent.
-  3. Optional: Memory consent.
-- Stored on the user profile (new columns `consent_personalization`, `consent_memory`) and mirrored in Settings so they can be toggled any time.
-- Concise explainer line: "You remain in control of your information…"
+## Wave 4 — Notes
+- Distraction-free editor, minimal floating toolbar, autosave indicator, keyboard shortcuts, pinned + favorites + recently edited, folder/subject sidebar, backlinks (simple `[[title]]`)
 
-## Batch 4 — Arth Timer evolution
-- Add a focus visual theme switcher to the existing Timer page with 4 themes:
-  - Ice Cube (SVG that melts via height/opacity over session %)
-  - Bonfire (flame intensity by remaining %)
-  - Goal Meter (horizontal progress toward daily focus minutes)
-  - Minimal Ring (current minimalist ring as default)
-- Persist chosen theme in `localStorage`. Display current time, remaining time, session type, focus streak, daily goal progress. Calm motion only.
+## Wave 5 — Timer
+- Visual focus modes (ice cube, bonfire, tree, sunrise, hourglass, candle, ring, tide)
+- Ambient audio toggle, today's goal, session summary, streak insights (hours, topics, notes, docs), GitHub-style heatmap
 
-## Batch 5 — Blog (Arth Minds Blog)
-- Backend (Lovable Cloud):
-  - `blog_posts` table (id, slug, title, excerpt, content_md, cover_url, tags[], category, author_id, status `draft|published`, published_at, reading_time, created_at, updated_at).
-  - GRANTs + RLS: published rows readable by `anon` + `authenticated`; full CRUD only for users with `admin` role (existing `has_role` pattern; new `user_roles` table if not present).
-  - Storage bucket `blog-covers` (public read).
-- Frontend:
-  - Public `/blog` index (editorial grid) + `/blog/:slug` reader page (markdown render, cover, tags, author, reading time, published date).
-  - Admin `/admin/blog` (list + create/edit/delete, publish/unpublish) — gated by `admin` role.
-  - Footer link added under a new "Resources" column.
+## Wave 6 — Landing page distillation
+- Cut sections that don't answer: What / Why / Can do / Trust / Start
+- Reduce animations and gradients, tighten hero, keep the interactive chat preview but calmer
 
-## Batch 6 — Arth ID experience
-- New `/me` page acting as the digital student identity card:
-  - Large Arth ID card: `@username.arth`, avatar/emblem, verified pill, role line.
-  - Sections: Study Statistics, Achievements (placeholder cards), Learning Preferences (links into Settings), Memory Controls (link to `/memory`), Career Goals.
-- Linked from the user menu.
+## Wave 7 — Trust, Security, Accessibility pass
+- Trust Center index page linking Privacy, Terms, Cookies, Responsible AI, Security, Transparency, Contact, Roadmap, Founders
+- Security headers via `index.html` meta (CSP where feasible client-side), input validation with zod on all forms, confirm RLS coverage on existing tables
+- A11y: focus-visible everywhere, ARIA on icon buttons, reduced-motion, scalable text, contrast audit
 
-## Batch 7 — Realism touches
-- Live date/time chip in AppShell topbar (updates every minute).
-- Replace remaining spinners with skeletons on Notes, Memory, Dashboard.
-- Human microcopy pass on empty states (Notes, Memory, Chat, Timer) using brand emblem.
-- Realistic notification examples in the existing notification bell.
+## Waves I will NOT do unless you ask
+- PDF Intelligence, Mind Maps, Career Hub, Admin analytics/moderation/waitlist/feature-flags, 2FA, device sessions, virus scanning, offline PWA — these are new product surfaces, not polish, and each is multi-day work. Say the word and I'll plan them separately.
 
----
+## Suggested order
+Wave 1 → 2 → 3 → 4 → 6 → 5 → 7. Waves 1–3 give you 80% of the "feels premium" delta.
 
-## Technical notes (for devs)
-- New tables require explicit `GRANT` + RLS + policies in a fresh migration.
-- Admin gating uses `app_role` enum + `user_roles` + `has_role(_user_id, _role)` security-definer function (per project rules). The first admin is seeded by you running an insert from the backend tools after rollout.
-- All new pages SSR-friendly with proper `<h1>`, meta titles, semantic HTML.
-- No new third-party deps beyond what's already in the project (uses `react-markdown` style render only if already installed; otherwise simple sanitized HTML for blog content).
-- Founder photos uploaded via `lovable-assets` (no binaries committed).
+## Technical notes
+- No schema changes required for waves 1–6. Wave 3 pin/rename needs a small `conversations` table if not present — I'll check first and migrate only if needed.
+- Uses existing shadcn + Tailwind tokens; no new heavy deps beyond `react-syntax-highlighter` and `katex` for chat (wave 3).
+- All work stays in `src/`; auto-generated Supabase files untouched.
 
----
-
-## Open questions before I build
-1. **Scope confirmation** — Ship all 7 batches in one pass, or land Batches 1–3 first and review before continuing?
-2. **Blog editor** — Plain markdown textarea is fastest; a true rich-text editor (TipTap) adds ~1 extra dependency. Which do you want?
-3. **First admin** — Should I make your account admin by email after the migration runs? If yes, share the email you log in with.
-4. **Guest chat** — "Continue as Guest" on the welcome card: allow real AI responses without login (uses anon API), or just preview UI that prompts sign-up after one message?
-
-Once you answer (or say "ship all, your call"), I'll start.
+Reply with the wave order (e.g. "1, 2, 3" or "all in order"), or tell me to start with Wave 1 now.
