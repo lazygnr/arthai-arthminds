@@ -3,10 +3,11 @@ import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Send, Sparkles, Trash2 } from "lucide-react";
+import { Send, Sparkles, Trash2, Copy, RefreshCw, Check } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Emblem } from "@/components/Emblem";
+import { toast } from "sonner";
 
 type Msg = { role: "user" | "assistant"; content: string };
 const KEY = "arth.chat.history";
@@ -25,6 +26,7 @@ export default function ArthAI() {
   });
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify(messages)); }, [messages]);
@@ -99,6 +101,29 @@ export default function ArthAI() {
 
   const clear = () => { setMessages([]); localStorage.removeItem(KEY); };
 
+  const copyMsg = async (text: string, i: number) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedIdx(i);
+      setTimeout(() => setCopiedIdx((c) => (c === i ? null : c)), 1500);
+    } catch { toast.error("Couldn't copy"); }
+  };
+
+  const regenerate = async () => {
+    if (streaming) return;
+    // find last user message, drop trailing assistant, re-send
+    let lastUserIdx = -1;
+    for (let i = messages.length - 1; i >= 0; i--) {
+      if (messages[i].role === "user") { lastUserIdx = i; break; }
+    }
+    if (lastUserIdx === -1) return;
+    const trimmed = messages.slice(0, lastUserIdx);
+    const lastUser = messages[lastUserIdx].content;
+    setMessages(trimmed);
+    await new Promise((r) => setTimeout(r, 0));
+    send(lastUser);
+  };
+
   return (
     <div className="flex flex-col h-[calc(100dvh-3.5rem)]">
       <div className="border-b border-border/50 px-6 py-3 flex items-center justify-between">
@@ -113,7 +138,7 @@ export default function ArthAI() {
       </div>
 
       <div className="flex-1 overflow-y-auto">
-        <div className="max-w-3xl mx-auto px-4 md:px-6 py-8">
+        <div className="max-w-[46rem] mx-auto px-4 md:px-8 py-10">
           {messages.length === 0 ? (
             <div className="py-10 md:py-14">
               <div className="flex flex-col items-center text-center mb-10">
@@ -156,16 +181,54 @@ export default function ArthAI() {
               </div>
             </div>
           ) : (
-            <div className="space-y-6">
-              {messages.map((m, i) => (
-                <div key={i} className={m.role === "user" ? "flex justify-end" : "flex"}>
-                  <div className={m.role === "user"
-                    ? "max-w-[85%] rounded-2xl bg-primary/15 border border-primary/20 px-4 py-2.5"
-                    : "max-w-[85%] prose prose-invert prose-sm prose-p:my-2 prose-pre:bg-muted prose-pre:border prose-pre:border-border"}>
-                    {m.role === "user" ? <p className="m-0">{m.content}</p> : <ReactMarkdown>{m.content || "…"}</ReactMarkdown>}
+            <div className="space-y-8">
+              {messages.map((m, i) => {
+                const isUser = m.role === "user";
+                const isLastAssistant = !isUser && i === messages.length - 1;
+                const showShimmer = isLastAssistant && streaming && !m.content;
+                return (
+                  <div key={i} className={isUser ? "flex justify-end animate-fade-in" : "group animate-fade-in"}>
+                    {isUser ? (
+                      <div className="max-w-[85%] rounded-2xl bg-primary/10 border border-primary/15 px-4 py-2.5 text-[15px] leading-relaxed">
+                        <p className="m-0 whitespace-pre-wrap">{m.content}</p>
+                      </div>
+                    ) : (
+                      <div>
+                        {showShimmer ? (
+                          <p className="text-sm text-muted-foreground animate-pulse">Thinking…</p>
+                        ) : (
+                          <div className="prose prose-invert max-w-none prose-sm md:prose-base prose-headings:font-display prose-headings:tracking-tight prose-p:leading-[1.75] prose-p:my-3 prose-li:my-1 prose-pre:bg-muted/70 prose-pre:border prose-pre:border-border/60 prose-pre:rounded-xl prose-code:text-primary prose-code:before:content-none prose-code:after:content-none prose-a:text-primary hover:prose-a:text-primary/80">
+                            <ReactMarkdown>{m.content}</ReactMarkdown>
+                          </div>
+                        )}
+                        {!showShimmer && m.content && (
+                          <div className="mt-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
+                              onClick={() => copyMsg(m.content, i)}
+                            >
+                              {copiedIdx === i ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                              <span className="ml-1">{copiedIdx === i ? "Copied" : "Copy"}</span>
+                            </Button>
+                            {isLastAssistant && !streaming && (
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground"
+                                onClick={regenerate}
+                              >
+                                <RefreshCw className="h-3 w-3" /> <span className="ml-1">Regenerate</span>
+                              </Button>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
               <div ref={endRef} />
             </div>
           )}
