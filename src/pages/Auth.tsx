@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
@@ -18,7 +18,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 
-type Step = "choose" | "email";
+type Step = "choose" | "signin" | "signup";
 
 export default function Auth() {
   const nav = useNavigate();
@@ -31,35 +31,83 @@ export default function Auth() {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
 
-  const handleEmail = async (e: React.FormEvent) => {
+  // If already signed in, bounce into the app
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) nav("/app", { replace: true });
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_IN" && session) nav("/app", { replace: true });
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [nav]);
+
+  const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) return;
     setLoading(true);
     try {
-      // Try sign in first — same screen for existing + new users
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (!error && data.session) {
+      if (error) {
+        const msg = (error.message || "").toLowerCase();
+        if (msg.includes("invalid")) {
+          toast.error("Incorrect email or password.", {
+            description: "New here? Create an Arth ID instead.",
+            action: { label: "Create account", onClick: () => setStep("signup") },
+          });
+        } else if (msg.includes("email not confirmed")) {
+          toast.error("Please verify your email before signing in.");
+        } else {
+          toast.error(error.message);
+        }
+        return;
+      }
+      if (data.session) {
         toast.success("Welcome back.");
-        nav("/app");
-        return;
+        nav("/app", { replace: true });
       }
-      const msg = (error?.message || "").toLowerCase();
-      const notFound = msg.includes("invalid login") || msg.includes("invalid credentials") || msg.includes("not found");
-      if (notFound) {
-        // Auto-create Arth account with same credentials
-        const { error: signUpErr } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: window.location.origin, data: { full_name: name || email.split("@")[0] } },
-        });
-        if (signUpErr) throw signUpErr;
-        toast.success("Arth ID created. Check your email to verify.");
-        nav("/onboarding");
-        return;
-      }
-      throw error;
     } catch (err: any) {
-      toast.error(err?.message || "Authentication failed");
+      toast.error(err?.message || "Sign-in failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSignUp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email || !password) return;
+    if (password.length < 8) { toast.error("Password must be at least 8 characters."); return; }
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/app`,
+          data: { full_name: name || email.split("@")[0] },
+        },
+      });
+      if (error) {
+        const msg = (error.message || "").toLowerCase();
+        if (msg.includes("registered") || msg.includes("exists")) {
+          toast.error("An Arth ID already exists for this email.", {
+            description: "Try signing in instead.",
+            action: { label: "Sign in", onClick: () => setStep("signin") },
+          });
+        } else {
+          toast.error(error.message);
+        }
+        return;
+      }
+      if (data.session) {
+        toast.success("Arth ID created.");
+        nav("/onboarding", { replace: true });
+      } else {
+        toast.success("Check your email to verify your Arth ID.");
+        setStep("signin");
+      }
+    } catch (err: any) {
+      toast.error(err?.message || "Sign-up failed. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -68,7 +116,9 @@ export default function Auth() {
   const google = async () => {
     setGoogleLoading(true);
     try {
-      const res = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/app" });
+      const res = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
+      });
       if (res.error) throw new Error("Google sign-in failed");
     } catch (e: any) {
       toast.error(e?.message || "Google sign-in failed");
