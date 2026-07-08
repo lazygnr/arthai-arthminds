@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
@@ -18,7 +18,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 
-type Step = "choose" | "email";
+type Step = "choose" | "signin" | "signup";
 
 export default function Auth() {
   const nav = useNavigate();
@@ -31,35 +31,83 @@ export default function Auth() {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
 
-  const handleEmail = async (e: React.FormEvent) => {
+  // If already signed in, bounce into the app
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) nav("/app", { replace: true });
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_IN" && session) nav("/app", { replace: true });
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [nav]);
+
+  const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) return;
     setLoading(true);
     try {
-      // Try sign in first — same screen for existing + new users
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (!error && data.session) {
+      if (error) {
+        const msg = (error.message || "").toLowerCase();
+        if (msg.includes("invalid")) {
+          toast.error("Incorrect email or password.", {
+            description: "New here? Create an Arth ID instead.",
+            action: { label: "Create account", onClick: () => setStep("signup") },
+          });
+        } else if (msg.includes("email not confirmed")) {
+          toast.error("Please verify your email before signing in.");
+        } else {
+          toast.error(error.message);
+        }
+        return;
+      }
+      if (data.session) {
         toast.success("Welcome back.");
-        nav("/app");
-        return;
+        nav("/app", { replace: true });
       }
-      const msg = (error?.message || "").toLowerCase();
-      const notFound = msg.includes("invalid login") || msg.includes("invalid credentials") || msg.includes("not found");
-      if (notFound) {
-        // Auto-create Arth account with same credentials
-        const { error: signUpErr } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: window.location.origin, data: { full_name: name || email.split("@")[0] } },
-        });
-        if (signUpErr) throw signUpErr;
-        toast.success("Arth ID created. Check your email to verify.");
-        nav("/onboarding");
-        return;
-      }
-      throw error;
     } catch (err: any) {
-      toast.error(err?.message || "Authentication failed");
+      toast.error(err?.message || "Sign-in failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSignUp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email || !password) return;
+    if (password.length < 8) { toast.error("Password must be at least 8 characters."); return; }
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/app`,
+          data: { full_name: name || email.split("@")[0] },
+        },
+      });
+      if (error) {
+        const msg = (error.message || "").toLowerCase();
+        if (msg.includes("registered") || msg.includes("exists")) {
+          toast.error("An Arth ID already exists for this email.", {
+            description: "Try signing in instead.",
+            action: { label: "Sign in", onClick: () => setStep("signin") },
+          });
+        } else {
+          toast.error(error.message);
+        }
+        return;
+      }
+      if (data.session) {
+        toast.success("Arth ID created.");
+        nav("/onboarding", { replace: true });
+      } else {
+        toast.success("Check your email to verify your Arth ID.");
+        setStep("signin");
+      }
+    } catch (err: any) {
+      toast.error(err?.message || "Sign-up failed. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -68,7 +116,9 @@ export default function Auth() {
   const google = async () => {
     setGoogleLoading(true);
     try {
-      const res = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/app" });
+      const res = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
+      });
       if (res.error) throw new Error("Google sign-in failed");
     } catch (e: any) {
       toast.error(e?.message || "Google sign-in failed");
@@ -133,7 +183,7 @@ export default function Auth() {
                 </Button>
 
                 <Button
-                  onClick={() => setStep("email")}
+                  onClick={() => setStep("signin")}
                   className="w-full h-11 rounded-xl bg-foreground text-background hover:bg-foreground/90"
                 >
                   <Mail className="h-4 w-4" />
@@ -146,15 +196,29 @@ export default function Auth() {
               </motion.div>
             ) : (
               <motion.form
-                key="email"
+                key={step}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.22 }}
-                onSubmit={handleEmail}
+                onSubmit={step === "signup" ? handleSignUp : handleSignIn}
                 className="space-y-3.5"
                 noValidate
               >
+                {step === "signup" && (
+                  <div>
+                    <Label htmlFor="name" className="text-[12px] text-muted-foreground">Full name</Label>
+                    <Input
+                      id="name"
+                      type="text"
+                      autoComplete="name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="mt-1.5 h-11 rounded-xl bg-background/50 border-border/60"
+                      placeholder="Your name"
+                    />
+                  </div>
+                )}
                 <div>
                   <Label htmlFor="email" className="text-[12px] text-muted-foreground">Email</Label>
                   <Input
@@ -171,19 +235,21 @@ export default function Auth() {
                 <div>
                   <div className="flex items-center justify-between">
                     <Label htmlFor="password" className="text-[12px] text-muted-foreground">Password</Label>
-                    <button
-                      type="button"
-                      onClick={() => setForgotOpen(true)}
-                      className="text-[11px] text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      Forgot password?
-                    </button>
+                    {step === "signin" && (
+                      <button
+                        type="button"
+                        onClick={() => setForgotOpen(true)}
+                        className="text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        Forgot password?
+                      </button>
+                    )}
                   </div>
                   <div className="relative mt-1.5">
                     <Input
                       id="password"
                       type={showPw ? "text" : "password"}
-                      autoComplete="current-password"
+                      autoComplete={step === "signup" ? "new-password" : "current-password"}
                       required
                       minLength={8}
                       value={password}
@@ -208,16 +274,27 @@ export default function Auth() {
                   className="w-full h-11 rounded-xl bg-gradient-to-r from-primary to-secondary text-primary-foreground"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                  <span className="text-sm font-medium">Login or Create Arth Account</span>
+                  <span className="text-sm font-medium">
+                    {step === "signup" ? "Create Arth ID" : "Sign in"}
+                  </span>
                 </Button>
 
-                <button
-                  type="button"
-                  onClick={() => setStep("choose")}
-                  className="mx-auto flex items-center gap-1.5 text-[12px] text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" /> Back
-                </button>
+                <div className="flex items-center justify-between pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setStep("choose")}
+                    className="flex items-center gap-1.5 text-[12px] text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" /> Back
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStep(step === "signup" ? "signin" : "signup")}
+                    className="text-[12px] text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {step === "signup" ? "Have an account? Sign in" : "New here? Create Arth ID"}
+                  </button>
+                </div>
               </motion.form>
             )}
           </AnimatePresence>
