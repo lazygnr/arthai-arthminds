@@ -183,7 +183,7 @@ export default function Auth() {
                 </Button>
 
                 <Button
-                  onClick={() => setStep("email")}
+                  onClick={() => setStep("signin")}
                   className="w-full h-11 rounded-xl bg-foreground text-background hover:bg-foreground/90"
                 >
                   <Mail className="h-4 w-4" />
@@ -196,15 +196,29 @@ export default function Auth() {
               </motion.div>
             ) : (
               <motion.form
-                key="email"
+                key={step}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.22 }}
-                onSubmit={handleEmail}
+                onSubmit={step === "signup" ? handleSignUp : handleSignIn}
                 className="space-y-3.5"
                 noValidate
               >
+                {step === "signup" && (
+                  <div>
+                    <Label htmlFor="name" className="text-[12px] text-muted-foreground">Full name</Label>
+                    <Input
+                      id="name"
+                      type="text"
+                      autoComplete="name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="mt-1.5 h-11 rounded-xl bg-background/50 border-border/60"
+                      placeholder="Your name"
+                    />
+                  </div>
+                )}
                 <div>
                   <Label htmlFor="email" className="text-[12px] text-muted-foreground">Email</Label>
                   <Input
@@ -221,19 +235,21 @@ export default function Auth() {
                 <div>
                   <div className="flex items-center justify-between">
                     <Label htmlFor="password" className="text-[12px] text-muted-foreground">Password</Label>
-                    <button
-                      type="button"
-                      onClick={() => setForgotOpen(true)}
-                      className="text-[11px] text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      Forgot password?
-                    </button>
+                    {step === "signin" && (
+                      <button
+                        type="button"
+                        onClick={() => setForgotOpen(true)}
+                        className="text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        Forgot password?
+                      </button>
+                    )}
                   </div>
                   <div className="relative mt-1.5">
                     <Input
                       id="password"
                       type={showPw ? "text" : "password"}
-                      autoComplete="current-password"
+                      autoComplete={step === "signup" ? "new-password" : "current-password"}
                       required
                       minLength={8}
                       value={password}
@@ -258,16 +274,27 @@ export default function Auth() {
                   className="w-full h-11 rounded-xl bg-gradient-to-r from-primary to-secondary text-primary-foreground"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                  <span className="text-sm font-medium">Login or Create Arth Account</span>
+                  <span className="text-sm font-medium">
+                    {step === "signup" ? "Create Arth ID" : "Sign in"}
+                  </span>
                 </Button>
 
-                <button
-                  type="button"
-                  onClick={() => setStep("choose")}
-                  className="mx-auto flex items-center gap-1.5 text-[12px] text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" /> Back
-                </button>
+                <div className="flex items-center justify-between pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setStep("choose")}
+                    className="flex items-center gap-1.5 text-[12px] text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" /> Back
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStep(step === "signup" ? "signin" : "signup")}
+                    className="text-[12px] text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {step === "signup" ? "Have an account? Sign in" : "New here? Create Arth ID"}
+                  </button>
+                </div>
               </motion.form>
             )}
           </AnimatePresence>
