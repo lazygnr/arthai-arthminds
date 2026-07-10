@@ -113,13 +113,12 @@ export default function AppShell() {
   useEffect(() => {
     if (loading) return;
     if (!user) { nav("/auth", { replace: true }); return; }
-    // If no profile row exists yet (trigger delay / new signup), send to onboarding
     if (!profile || profile.onboarded === false) {
       nav("/onboarding", { replace: true });
     }
   }, [user, profile, loading, nav]);
 
-  if (loading || !user) return <div className="min-h-dvh grid place-items-center text-muted-foreground">Loading…</div>;
+  if (loading || !user || !profile) return <div className="min-h-dvh grid place-items-center text-muted-foreground">Loading…</div>;
 
   return (
     <SidebarProvider>

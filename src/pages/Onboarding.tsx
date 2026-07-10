@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -15,7 +15,7 @@ const goals = ["Chartered Accountant", "Financial Analyst", "Investment Banker",
 const styles = ["Visual", "Reading", "Practice problems", "Discussion"];
 
 export default function Onboarding() {
-  const { user, refreshProfile } = useAuth();
+  const { user, profile, loading, refreshProfile } = useAuth();
   const nav = useNavigate();
   const [step, setStep] = useState(0);
   const [data, setData] = useState({
@@ -27,9 +27,12 @@ export default function Onboarding() {
 
   const finish = async () => {
     if (!user) return;
-    const handle = (data.arth_id || data.full_name.toLowerCase().replace(/[^a-z0-9]/g, "")).slice(0, 24);
-    const { error } = await supabase.from("profiles").update({
-      full_name: data.full_name || null,
+    const fallbackName = profile?.full_name || user.user_metadata?.full_name || user.email?.split("@")[0] || "arth";
+    const handle = (data.arth_id || profile?.arth_id || fallbackName).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 24);
+    const { error } = await supabase.from("profiles").upsert({
+      id: user.id,
+      email: user.email ?? profile?.email ?? null,
+      full_name: data.full_name || profile?.full_name || user.user_metadata?.full_name || fallbackName,
       arth_id: handle || null,
       degree: data.degree || null,
       college: data.college || null,
@@ -39,12 +42,19 @@ export default function Onboarding() {
       study_style: data.study_style || null,
       memory_enabled: data.memory_enabled,
       onboarded: true,
-    }).eq("id", user.id);
+    }, { onConflict: "id" });
     if (error) { toast.error(error.message); return; }
     await refreshProfile();
     toast.success("Welcome to Arth.");
     nav("/app");
   };
+
+  useEffect(() => {
+    if (!loading && !user) nav("/auth", { replace: true });
+  }, [loading, user, nav]);
+
+  if (loading) return <main className="min-h-dvh grid place-items-center text-muted-foreground">Preparing your Arth ID…</main>;
+  if (!user) return null;
 
   const steps = [
     { label: "What should we call you?", body: (
