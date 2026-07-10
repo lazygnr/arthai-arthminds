@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -32,7 +32,7 @@ export default function Onboarding() {
     const { error } = await supabase.from("profiles").upsert({
       id: user.id,
       email: user.email ?? profile?.email ?? null,
-      full_name: data.full_name || null,
+      full_name: data.full_name || profile?.full_name || user.user_metadata?.full_name || fallbackName,
       arth_id: handle || null,
       degree: data.degree || null,
       college: data.college || null,
@@ -49,11 +49,12 @@ export default function Onboarding() {
     nav("/app");
   };
 
+  useEffect(() => {
+    if (!loading && !user) nav("/auth", { replace: true });
+  }, [loading, user, nav]);
+
   if (loading) return <main className="min-h-dvh grid place-items-center text-muted-foreground">Preparing your Arth ID…</main>;
-  if (!user) {
-    nav("/auth", { replace: true });
-    return null;
-  }
+  if (!user) return null;
 
   const steps = [
     { label: "What should we call you?", body: (
