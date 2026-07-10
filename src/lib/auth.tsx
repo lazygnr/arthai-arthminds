@@ -36,25 +36,54 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const loadProfile = async (uid: string) => {
-    const { data } = await supabase.from("profiles").select("*").eq("id", uid).maybeSingle();
-    setProfile(data as Profile | null);
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      const { data, error } = await supabase.from("profiles").select("*").eq("id", uid).maybeSingle();
+      if (data || error?.code !== "PGRST116") {
+        setProfile((data ?? null) as Profile | null);
+        return;
+      }
+      await new Promise((resolve) => window.setTimeout(resolve, 250));
+    }
+    setProfile(null);
   };
 
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
-      setSession(s);
-      if (s?.user) {
-        setTimeout(() => loadProfile(s.user.id), 0);
+    let active = true;
+
+    const restoreSession = async () => {
+      setLoading(true);
+      const { data } = await supabase.auth.getSession();
+      if (!active) return;
+      setSession(data.session);
+      if (data.session?.user) {
+        await loadProfile(data.session.user.id);
       } else {
         setProfile(null);
       }
+      if (active) setLoading(false);
+    };
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
+      setLoading(true);
+      setSession(s);
+      if (s?.user) {
+        window.setTimeout(() => {
+          void loadProfile(s.user.id).finally(() => {
+            if (active) setLoading(false);
+          });
+        }, 0);
+      } else {
+        setProfile(null);
+        setLoading(false);
+      }
     });
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      if (data.session?.user) loadProfile(data.session.user.id).finally(() => setLoading(false));
-      else setLoading(false);
-    });
-    return () => sub.subscription.unsubscribe();
+
+    void restoreSession();
+
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   return (
@@ -64,7 +93,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         session,
         profile,
         loading,
-        refreshProfile: async () => session?.user && loadProfile(session.user.id),
+        refreshProfile: async () => { if (session?.user) await loadProfile(session.user.id); },
         signOut: async () => { await supabase.auth.signOut(); },
       }}
     >

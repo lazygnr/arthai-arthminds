@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,7 @@ type Step = "choose" | "signin" | "signup";
 
 export default function Auth() {
   const nav = useNavigate();
+  const location = useLocation();
   const [step, setStep] = useState<Step>("choose");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -31,16 +32,21 @@ export default function Auth() {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
 
+  const nextPath = (() => {
+    const value = new URLSearchParams(location.search).get("next");
+    return value?.startsWith("/") && !value.startsWith("//") ? value : "/app";
+  })();
+
   // If already signed in, bounce into the app
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) nav("/app", { replace: true });
+      if (data.session) nav(nextPath, { replace: true });
     });
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session) nav("/app", { replace: true });
+      if (event === "SIGNED_IN" && session) nav(nextPath, { replace: true });
     });
     return () => sub.subscription.unsubscribe();
-  }, [nav]);
+  }, [nav, nextPath]);
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,7 +70,7 @@ export default function Auth() {
       }
       if (data.session) {
         toast.success("Welcome back.");
-        nav("/app", { replace: true });
+        nav(nextPath, { replace: true });
       }
     } catch (err: any) {
       toast.error(err?.message || "Sign-in failed. Please try again.");
@@ -83,7 +89,7 @@ export default function Auth() {
         email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/app`,
+          emailRedirectTo: `${window.location.origin}/onboarding`,
           data: { full_name: name || email.split("@")[0] },
         },
       });
@@ -120,6 +126,10 @@ export default function Auth() {
         redirect_uri: window.location.origin,
       });
       if (res.error) throw new Error("Google sign-in failed");
+      if (!res.redirected) {
+        const { data } = await supabase.auth.getSession();
+        if (data.session) nav(nextPath, { replace: true });
+      }
     } catch (e: any) {
       toast.error(e?.message || "Google sign-in failed");
     } finally {
@@ -130,7 +140,7 @@ export default function Auth() {
   const sendReset = async (target: string) => {
     if (!target) { toast.error("Enter your email"); return; }
     const { error } = await supabase.auth.resetPasswordForEmail(target, {
-      redirectTo: window.location.origin + "/auth",
+      redirectTo: window.location.origin + "/reset-password",
     });
     if (error) { toast.error(error.message); return; }
     toast.success("Password reset link sent.");
