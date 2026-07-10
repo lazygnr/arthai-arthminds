@@ -38,8 +38,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const loadProfile = async (uid: string) => {
     for (let attempt = 0; attempt < 6; attempt += 1) {
       const { data, error } = await supabase.from("profiles").select("*").eq("id", uid).maybeSingle();
-      if (data || error?.code !== "PGRST116") {
-        setProfile((data ?? null) as Profile | null);
+      if (data) {
+        setProfile(data as Profile);
+        return;
+      }
+      if (error && error.code !== "PGRST116") {
+        setProfile(null);
         return;
       }
       await new Promise((resolve) => window.setTimeout(resolve, 250));
@@ -49,6 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    let restored = false;
 
     const restoreSession = async () => {
       setLoading(true);
@@ -60,10 +65,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } else {
         setProfile(null);
       }
+      restored = true;
       if (active) setLoading(false);
     };
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+      if (!restored && event === "INITIAL_SESSION") return;
       setLoading(true);
       setSession(s);
       if (s?.user) {
