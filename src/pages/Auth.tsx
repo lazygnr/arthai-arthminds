@@ -33,17 +33,24 @@ export default function Auth() {
   const [forgotOpen, setForgotOpen] = useState(false);
 
   const nextPath = (() => {
-    const value = new URLSearchParams(location.search).get("next");
+    const params = new URLSearchParams(location.search);
+    const value = params.get("next") || window.localStorage.getItem("arth.auth.next");
     return value?.startsWith("/") && !value.startsWith("//") ? value : "/app";
   })();
 
   // If already signed in, bounce into the app
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) nav(nextPath, { replace: true });
+      if (data.session) {
+        window.localStorage.removeItem("arth.auth.next");
+        nav(nextPath, { replace: true });
+      }
     });
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session) nav(nextPath, { replace: true });
+      if (event === "SIGNED_IN" && session) {
+        window.localStorage.removeItem("arth.auth.next");
+        nav(nextPath, { replace: true });
+      }
     });
     return () => sub.subscription.unsubscribe();
   }, [nav, nextPath]);
@@ -69,6 +76,7 @@ export default function Auth() {
         return;
       }
       if (data.session) {
+        window.localStorage.removeItem("arth.auth.next");
         toast.success("Welcome back.");
         nav(nextPath, { replace: true });
       }
@@ -121,6 +129,7 @@ export default function Auth() {
 
   const google = async () => {
     setGoogleLoading(true);
+    window.localStorage.setItem("arth.auth.next", nextPath);
     try {
       const res = await lovable.auth.signInWithOAuth("google", {
         redirect_uri: window.location.origin,
@@ -128,7 +137,10 @@ export default function Auth() {
       if (res.error) throw new Error("Google sign-in failed");
       if (!res.redirected) {
         const { data } = await supabase.auth.getSession();
-        if (data.session) nav(nextPath, { replace: true });
+        if (data.session) {
+          window.localStorage.removeItem("arth.auth.next");
+          nav(nextPath, { replace: true });
+        }
       }
     } catch (e: any) {
       toast.error(e?.message || "Google sign-in failed");
