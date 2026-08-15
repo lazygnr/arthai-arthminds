@@ -5,16 +5,21 @@ import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
+import { staticPosts } from "@/data/blogPosts";
+import { ArrowRight } from "lucide-react";
 
 type Post = { id: string; slug: string; title: string; excerpt: string | null; cover_url: string | null; tags: string[]; category: string | null; published_at: string | null; reading_time: number };
 
 export default function BlogIndex() {
   const [posts, setPosts] = useState<Post[] | null>(null);
+  const featured = staticPosts[0];
   useEffect(() => {
-    document.title = "Arth Minds Blog · Think Arth. Think Ahead.";
+    document.title = "Arth Minds Blog | Think Arth. Think Ahead.";
+    const m = document.querySelector('meta[name="description"]');
+    if (m) m.setAttribute("content", "Ideas on commerce, learning, technology, careers, and the future of education.");
     supabase.from("blog_posts").select("id,slug,title,excerpt,cover_url,tags,category,published_at,reading_time")
       .eq("status", "published").order("published_at", { ascending: false })
-      .then(({ data }) => setPosts((data as Post[]) || []));
+      .then(({ data }) => setPosts(((data as Post[]) || []).filter((p) => !staticPosts.some((s) => s.slug === p.slug))));
   }, []);
 
   return (
@@ -27,17 +32,60 @@ export default function BlogIndex() {
       </header>
       <main className="flex-1 container py-12 md:py-16">
         <div className="max-w-2xl">
-          <p className="text-xs font-mono uppercase tracking-widest text-primary">Arth Minds Blog</p>
-          <h1 className="font-display text-4xl md:text-5xl font-semibold tracking-tight mt-2">Notes from the studio.</h1>
-          <p className="text-muted-foreground mt-3">Essays on commerce, AI for students, and how we're building Arth A.I.</p>
+          <p className="text-eyebrow">Arth Minds</p>
+          <h1 className="font-display font-semibold tracking-tight mt-3 text-[clamp(2.4rem,6vw,4.2rem)] leading-[1.05]">
+            Think Arth. Think Ahead.
+          </h1>
+          <p className="text-muted-foreground mt-4 text-base md:text-lg leading-relaxed text-pretty">
+            Notes from the people building a smarter workspace for commerce students.
+          </p>
+          <p className="text-sm text-muted-foreground/80 mt-3">
+            Ideas on commerce, learning, technology, careers, and the future of education.
+          </p>
         </div>
 
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {featured && (
+          <section aria-label="Featured article" className="mt-12 md:mt-16">
+            <p className="text-eyebrow">Featured</p>
+            <Link
+              to={`/blog/${featured.slug}`}
+              className="group mt-4 block overflow-hidden rounded-2xl border hairline bg-card transition-base hover:border-primary/40"
+            >
+              <div className="grid md:grid-cols-2">
+                <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[320px] overflow-hidden bg-muted">
+                  <img
+                    src={featured.featuredImage}
+                    alt="The Arth A.I. emblem rendered in three dimensions"
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 pointer-events-none" style={{ background: "var(--gradient-glow)" }} />
+                </div>
+                <div className="p-7 md:p-10 flex flex-col justify-center">
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-primary">
+                    {featured.date} · {featured.readingTime}
+                  </p>
+                  <h2 className="font-display text-2xl md:text-4xl font-semibold tracking-tight mt-3 group-hover:text-primary transition-colors">
+                    {featured.title}
+                  </h2>
+                  <p className="text-muted-foreground mt-4 leading-relaxed text-pretty">{featured.description}</p>
+                  <p className="mt-6 text-xs font-mono text-muted-foreground">By {featured.author}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm text-primary">
+                    Read article <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          </section>
+        )}
+
+        {(posts === null || posts.length > 0) && (
+        <div className="mt-16">
+          <p className="text-eyebrow">Latest</p>
+          <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {posts === null
-            ? Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-64 rounded-2xl" />)
-            : posts.length === 0
-              ? <p className="text-muted-foreground text-sm">No posts yet. Check back soon.</p>
-              : posts.map((p) => (
+            ? Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-64 rounded-2xl" />)
+            : posts.map((p) => (
                 <Link key={p.id} to={`/blog/${p.slug}`} className="group rounded-2xl border hairline bg-card overflow-hidden hover:border-primary/40 transition-colors">
                   {p.cover_url && <div className="aspect-[16/9] overflow-hidden bg-muted"><img src={p.cover_url} alt={p.title} loading="lazy" className="h-full w-full object-cover group-hover:scale-[1.02] transition-transform" /></div>}
                   <div className="p-5">
@@ -56,7 +104,9 @@ export default function BlogIndex() {
                   </div>
                 </Link>
               ))}
+          </div>
         </div>
+        )}
       </main>
       <SiteFooter />
     </div>
