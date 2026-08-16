@@ -159,7 +159,7 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
 
         <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_200px] lg:gap-12">
           <article className="min-w-0 mx-auto w-full" style={{ maxWidth: "42rem" }}>
-            <header className="animate-fade-in">
+            <header className="animate-in fade-in duration-500">
               <p className="text-eyebrow">{post.eyebrow}</p>
               <h1 className="mt-3 font-display font-semibold tracking-tight text-balance" style={{ fontSize: "clamp(2.6rem, 7vw, 4.75rem)", lineHeight: 1.04 }}>
                 {post.title}

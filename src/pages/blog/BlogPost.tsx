@@ -6,15 +6,18 @@ import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
+import { getPostBySlug } from "@/content/blogPosts";
+import BlogArticle from "./BlogArticle";
 
 type Post = { title: string; excerpt: string | null; content_md: string; cover_url: string | null; tags: string[]; category: string | null; published_at: string | null; reading_time: number };
 
 export default function BlogPost() {
   const { slug } = useParams();
+  const staticPost = getPostBySlug(slug);
   const [post, setPost] = useState<Post | null | undefined>(undefined);
 
   useEffect(() => {
-    if (!slug) return;
+    if (!slug || staticPost) return;
     supabase.from("blog_posts").select("title,excerpt,content_md,cover_url,tags,category,published_at,reading_time")
       .eq("slug", slug).eq("status", "published").maybeSingle()
       .then(({ data }) => {
@@ -26,7 +29,7 @@ export default function BlogPost() {
           if (m && p.excerpt) m.setAttribute("content", p.excerpt);
         }
       });
-  }, [slug]);
+  }, [slug, staticPost]);
 
   return (
     <div className="min-h-dvh flex flex-col bg-background">
@@ -36,6 +39,11 @@ export default function BlogPost() {
           <Link to="/blog" className="text-xs text-muted-foreground hover:text-foreground">← All posts</Link>
         </div>
       </header>
+      {staticPost ? (
+        <main className="flex-1">
+          <BlogArticle post={staticPost} />
+        </main>
+      ) : (
       <main className="flex-1 container max-w-3xl py-12 md:py-16">
         {post === undefined ? (
           <div className="space-y-4">
@@ -74,6 +82,7 @@ export default function BlogPost() {
           </article>
         )}
       </main>
+      )}
       <SiteFooter />
     </div>
   );
