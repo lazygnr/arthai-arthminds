@@ -6,28 +6,15 @@ import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
-import { getStaticPost } from "@/data/blogPosts";
-import { StaticArticle } from "@/components/blog/StaticArticle";
-
-const setMeta = (selector: string, attr: "name" | "property", key: string, content: string) => {
-  let el = document.head.querySelector<HTMLMetaElement>(selector);
-  if (!el) {
-    el = document.createElement("meta");
-    el.setAttribute(attr, key);
-    document.head.appendChild(el);
-  }
-  el.setAttribute("content", content);
-};
 
 type Post = { title: string; excerpt: string | null; content_md: string; cover_url: string | null; tags: string[]; category: string | null; published_at: string | null; reading_time: number };
 
 export default function BlogPost() {
   const { slug } = useParams();
   const [post, setPost] = useState<Post | null | undefined>(undefined);
-  const staticPost = getStaticPost(slug);
 
   useEffect(() => {
-    if (!slug || staticPost) return;
+    if (!slug) return;
     supabase.from("blog_posts").select("title,excerpt,content_md,cover_url,tags,category,published_at,reading_time")
       .eq("slug", slug).eq("status", "published").maybeSingle()
       .then(({ data }) => {
@@ -39,30 +26,7 @@ export default function BlogPost() {
           if (m && p.excerpt) m.setAttribute("content", p.excerpt);
         }
       });
-  }, [slug, staticPost]);
-
-  useEffect(() => {
-    if (!staticPost) return;
-    const url = `https://arthai-arthminds.lovable.app/blog/${staticPost.slug}`;
-    document.title = `${staticPost.title} | Arth Minds Blog`;
-    setMeta('meta[name="description"]', "name", "description", staticPost.description);
-    setMeta('meta[property="og:title"]', "property", "og:title", staticPost.title);
-    setMeta('meta[property="og:description"]', "property", "og:description", staticPost.description);
-    setMeta('meta[property="og:type"]', "property", "og:type", "article");
-    setMeta('meta[property="og:url"]', "property", "og:url", url);
-    setMeta('meta[property="article:published_time"]', "property", "article:published_time", staticPost.dateISO);
-    setMeta('meta[property="article:author"]', "property", "article:author", staticPost.author);
-    setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
-    setMeta('meta[name="twitter:title"]', "name", "twitter:title", staticPost.title);
-    setMeta('meta[name="twitter:description"]', "name", "twitter:description", staticPost.description);
-    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = url;
-  }, [staticPost]);
+  }, [slug]);
 
   return (
     <div className="min-h-dvh flex flex-col bg-background">
@@ -72,11 +36,6 @@ export default function BlogPost() {
           <Link to="/blog" className="text-xs text-muted-foreground hover:text-foreground">← All posts</Link>
         </div>
       </header>
-      {staticPost ? (
-        <main className="flex-1">
-          <StaticArticle post={staticPost} />
-        </main>
-      ) : (
       <main className="flex-1 container max-w-3xl py-12 md:py-16">
         {post === undefined ? (
           <div className="space-y-4">
@@ -115,7 +74,6 @@ export default function BlogPost() {
           </article>
         )}
       </main>
-      )}
       <SiteFooter />
     </div>
   );
