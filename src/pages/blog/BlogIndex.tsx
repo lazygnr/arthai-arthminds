@@ -60,7 +60,7 @@ export default function BlogIndex() {
               <img
                 src={featured.featuredImage}
                 alt={featured.featuredAlt}
-                loading="lazy"
+                loading="eager"
                 className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
             </div>
