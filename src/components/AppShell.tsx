@@ -1,48 +1,62 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { useAuth } from "@/lib/auth";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
-import { SiteFooter } from "@/components/SiteFooter";
+import { useStudySpace } from "@/lib/studySpace";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuButton,
   SidebarMenuItem, SidebarProvider, SidebarTrigger,
 } from "@/components/ui/sidebar";
 import {
-  Sparkles, Notebook, Network, TimerReset, Briefcase, Newspaper, CalendarDays,
-  Settings, LayoutGrid, Brain, LogOut, FileText, MessageCircle, IdCard, Clock,
+  Notebook, Network, TimerReset, Briefcase, Newspaper, CalendarDays,
+  Settings, Home, Brain, LogOut, FileText, MessageCircle, IdCard,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState } from "react";
 
 const navGroups = [
   {
-    label: "Workspace",
+    label: "Study",
     items: [
-      { to: "/app", label: "Dashboard", icon: LayoutGrid, end: true },
+      { to: "/app", label: "Study Home", icon: Home, end: true },
       { to: "/app/ai", label: "Arth AI", icon: MessageCircle },
       { to: "/app/notes", label: "Notes", icon: Notebook },
       { to: "/app/documents", label: "Documents", icon: FileText },
       { to: "/app/mindmaps", label: "Mind Maps", icon: Network },
+      { to: "/app/timer", label: "Timer", icon: TimerReset },
     ],
   },
   {
-    label: "Grow",
+    label: "Learn",
     items: [
-      { to: "/app/timer", label: "Focus", icon: TimerReset },
-      { to: "/app/career", label: "Career Hub", icon: Briefcase },
       { to: "/app/news", label: "News", icon: Newspaper },
       { to: "/app/events", label: "Events", icon: CalendarDays },
     ],
   },
   {
+    label: "Career",
+    items: [
+      { to: "/app/career", label: "Career Hub", icon: Briefcase },
+    ],
+  },
+  {
     label: "Personal",
     items: [
-      { to: "/app/me", label: "My Arth ID", icon: IdCard },
+      { to: "/app/me", label: "Arth ID", icon: IdCard },
       { to: "/app/memory", label: "Memory", icon: Brain },
       { to: "/app/settings", label: "Settings", icon: Settings },
     ],
   },
+];
+
+const allItems = navGroups.flatMap((g) => g.items);
+
+const mobileNav = [
+  { to: "/app", label: "Home", icon: Home, end: true },
+  { to: "/app/ai", label: "Arth AI", icon: MessageCircle },
+  { to: "/app/notes", label: "Notes", icon: Notebook },
+  { to: "/app/timer", label: "Timer", icon: TimerReset },
+  { to: "/app/me", label: "Arth ID", icon: IdCard },
 ];
 
 function AppSidebar() {
@@ -66,9 +80,9 @@ function AppSidebar() {
                       <NavLink
                         to={n.to} end={n.end}
                         className={({ isActive }) =>
-                          `flex items-center gap-2.5 rounded-md transition-colors ${
+                          `relative flex items-center gap-2.5 rounded-md transition-colors ${
                             isActive
-                              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                              ? "bg-sidebar-accent text-sidebar-accent-foreground before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-[2px] before:rounded-full before:bg-primary"
                               : "text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground"
                           }`
                         }>
@@ -104,11 +118,11 @@ function AppSidebar() {
 export default function AppShell() {
   const { user, profile, loading } = useAuth();
   const nav = useNavigate();
-  const [now, setNow] = useState(new Date());
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(id);
-  }, []);
+  const { pathname } = useLocation();
+  useStudySpace();
+
+  const current =
+    allItems.find((i) => (i.end ? pathname === i.to : pathname.startsWith(i.to)))?.label ?? "Workspace";
 
   useEffect(() => {
     if (loading) return;
@@ -118,7 +132,13 @@ export default function AppShell() {
     }
   }, [user, profile, loading, nav]);
 
-  if (loading || !user || !profile) return <div className="min-h-dvh grid place-items-center text-muted-foreground">Loading…</div>;
+  if (loading || !user || !profile) {
+    return (
+      <div className="min-h-dvh grid place-items-center bg-background">
+        <p className="text-sm text-muted-foreground animate-pulse">Preparing your study space…</p>
+      </div>
+    );
+  }
 
   return (
     <SidebarProvider>
@@ -126,25 +146,51 @@ export default function AppShell() {
         <AppSidebar />
         <div className="flex-1 flex flex-col min-w-0">
           <header className="h-12 border-b hairline flex items-center gap-3 px-3 sticky top-0 z-30 bg-background/80 backdrop-blur-xl">
-            <SidebarTrigger className="h-7 w-7" />
-            <div className="text-xs font-mono text-muted-foreground/60 tracking-wider uppercase">Arth · Workspace</div>
-            <div className="ml-auto inline-flex items-center gap-3">
-              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border hairline px-2 py-1 text-[10px] font-mono text-muted-foreground">
-                <Clock className="h-3 w-3 text-primary" />
-                {now.toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" })}
-              </span>
-              <Link to="/app/me" className="hidden md:inline-flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground/80 hover:text-foreground">
-                {profile?.arth_id ? `@${profile.arth_id}.arth` : "Arth ID"}
+            <SidebarTrigger className="h-8 w-8" aria-label="Toggle navigation" />
+            <div className="text-[13px] font-medium truncate">{current}</div>
+            <div className="ml-auto inline-flex items-center gap-2">
+              <Link
+                to="/app/settings"
+                aria-label="Settings"
+                className="hidden sm:inline-flex h-8 items-center rounded-md px-2 text-[11px] font-mono text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-fast"
+              >
+                Study space
               </Link>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground/60">
-                <Sparkles className="h-3 w-3 text-primary" /> Think Arth.
-              </span>
+              <Link
+                to="/app/me"
+                aria-label="Your Arth ID"
+                className="grid h-8 w-8 place-items-center rounded-full bg-muted text-[11px] font-semibold hover:bg-muted/70 transition-fast"
+              >
+                {(profile?.full_name || "A").split(" ").map((n) => n[0]).slice(0, 2).join("")}
+              </Link>
             </div>
           </header>
-          <main className="flex-1 min-w-0">
+          <main className="flex-1 min-w-0 pb-16 md:pb-0">
             <Outlet />
           </main>
-          <SiteFooter />
+          <nav
+            aria-label="Primary"
+            className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t hairline bg-background/90 backdrop-blur-xl"
+          >
+            <ul className="grid grid-cols-5">
+              {mobileNav.map((n) => (
+                <li key={n.to}>
+                  <NavLink
+                    to={n.to}
+                    end={n.end}
+                    className={({ isActive }) =>
+                      `flex min-h-[56px] flex-col items-center justify-center gap-1 text-[10px] transition-fast ${
+                        isActive ? "text-primary" : "text-muted-foreground"
+                      }`
+                    }
+                  >
+                    <n.icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                    {n.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </SidebarProvider>
