@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Emblem } from "@/components/Emblem";
-import { Play, Pause, RotateCcw, Snowflake, Flame, Target, Circle } from "lucide-react";
+import { Play, Pause, RotateCcw, Snowflake, Flame, Target, Circle, Waves, Sprout, Hourglass } from "lucide-react";
 
-type Theme = "ice" | "bonfire" | "goal" | "ring";
+type Theme = "ice" | "bonfire" | "goal" | "ring" | "ocean" | "tree" | "hourglass";
 const THEME_KEY = "arth.timer.theme";
 const STREAK_KEY = "arth.timer.streak";
 const GOAL_KEY = "arth.timer.goalMin";
@@ -64,9 +64,12 @@ export default function Timer() {
   const goalPct = Math.min(1, todayMin / goalMin);
 
   const themes: { id: Theme; label: string; icon: any }[] = [
-    { id: "ring", label: "Minimal Ring", icon: Circle },
+    { id: "ring", label: "Focus Ring", icon: Circle },
     { id: "ice", label: "Ice Cube", icon: Snowflake },
     { id: "bonfire", label: "Bonfire", icon: Flame },
+    { id: "ocean", label: "Ocean", icon: Waves },
+    { id: "tree", label: "Tree", icon: Sprout },
+    { id: "hourglass", label: "Hourglass", icon: Hourglass },
     { id: "goal", label: "Goal Meter", icon: Target },
   ];
 
@@ -87,6 +90,9 @@ export default function Timer() {
           {theme === "ring" && <RingVisual pct={pct} />}
           {theme === "ice" && <IceVisual pct={pct} />}
           {theme === "bonfire" && <BonfireVisual pct={pct} />}
+          {theme === "ocean" && <OceanVisual pct={pct} />}
+          {theme === "tree" && <TreeVisual pct={pct} />}
+          {theme === "hourglass" && <HourglassVisual pct={pct} />}
           {theme === "goal" && <GoalVisual pct={goalPct} />}
         </div>
         <div className="mt-6 font-display text-5xl tabular-nums tracking-tight">{fmt(remaining)}</div>
@@ -169,6 +175,54 @@ function BonfireVisual({ pct }: { pct: number }) {
       <ellipse cx="120" cy={200 - flameH / 2} rx={50 * intensity + 20} ry={flameH / 2}
         fill="url(#flame)" style={{ transition: "all 1s linear" }} />
       <rect x="80" y="200" width="80" height="10" rx="3" fill="hsl(25 40% 30%)" />
+    </svg>
+  );
+}
+
+function OceanVisual({ pct }: { pct: number }) {
+  const level = 200 - pct * 120;
+  return (
+    <svg viewBox="0 0 240 240" className="w-full h-full">
+      <defs>
+        <linearGradient id="sea" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.15" />
+        </linearGradient>
+        <clipPath id="bowl"><circle cx="120" cy="120" r="100" /></clipPath>
+      </defs>
+      <circle cx="120" cy="120" r="100" fill="none" stroke="hsl(var(--border))" strokeWidth="1.5" />
+      <g clipPath="url(#bowl)">
+        <path
+          d={`M-20 ${level} q 40 -14 80 0 t 80 0 t 80 0 t 80 0 V 240 H -20 Z`}
+          fill="url(#sea)"
+          style={{ transition: "all 1s linear" }}
+        />
+      </g>
+    </svg>
+  );
+}
+
+function TreeVisual({ pct }: { pct: number }) {
+  const h = 20 + pct * 90;
+  const crown = 8 + pct * 42;
+  return (
+    <svg viewBox="0 0 240 240" className="w-full h-full">
+      <line x1="40" y1="210" x2="200" y2="210" stroke="hsl(var(--border))" strokeWidth="1.5" />
+      <rect x="117" y={210 - h} width="6" height={h} rx="3" fill="hsl(25 30% 38%)" style={{ transition: "all 1s linear" }} />
+      <circle cx="120" cy={210 - h} r={crown} fill="hsl(var(--primary) / 0.35)" stroke="hsl(var(--primary) / 0.6)" strokeWidth="1.5"
+        style={{ transition: "all 1s linear" }} />
+    </svg>
+  );
+}
+
+function HourglassVisual({ pct }: { pct: number }) {
+  const top = 60 * (1 - pct);
+  const bottom = 60 * pct;
+  return (
+    <svg viewBox="0 0 240 240" className="w-full h-full">
+      <path d="M70 40 H170 L128 120 L170 200 H70 L112 120 Z" fill="none" stroke="hsl(var(--border))" strokeWidth="2" />
+      <rect x="80" y={100 - top} width="80" height={top} fill="hsl(var(--secondary) / 0.7)" style={{ transition: "all 1s linear" }} />
+      <rect x="82" y={200 - bottom} width="76" height={bottom} fill="hsl(var(--secondary) / 0.55)" style={{ transition: "all 1s linear" }} />
     </svg>
   );
 }
