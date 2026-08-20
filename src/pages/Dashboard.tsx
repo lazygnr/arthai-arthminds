@@ -3,23 +3,55 @@ import { Link } from "react-router-dom";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  MessageCircle, Notebook, TimerReset, Briefcase,
-  ArrowUpRight, Flame, Clock3, FileText, Sparkles,
+  MessageCircle, Notebook, TimerReset, Network,
+  ArrowRight, FileText,
 } from "lucide-react";
+
+type RecentNote = { id: string; title: string; subject: string | null; updated_at: string };
+
+function relative(iso: string) {
+  const diff = Date.now() - new Date(iso).getTime();
+  const m = Math.round(diff / 60000);
+  if (m < 1) return "just now";
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h} hr ago`;
+  const d = Math.round(h / 24);
+  return d === 1 ? "yesterday" : `${d} days ago`;
+}
 
 export default function Dashboard() {
   const { profile } = useAuth();
-  const [recentNotes, setRecentNotes] = useState<any[]>([]);
+  const [recentNotes, setRecentNotes] = useState<RecentNote[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [focus, setFocus] = useState({ today: 0, goal: 120, streak: 0 });
   const hour = new Date().getHours();
   const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const line =
+    hour < 12 ? "Ready for another focused session?"
+    : hour < 18 ? "Let's make today's study count."
+    : "Your next idea is waiting.";
   const first = (profile?.full_name || "there").split(" ")[0];
 
   useEffect(() => {
-    supabase.from("notes").select("id,title,updated_at").order("updated_at", { ascending: false }).limit(3)
-      .then(({ data }) => setRecentNotes(data || []));
+    supabase
+      .from("notes")
+      .select("id,title,subject,updated_at")
+      .order("updated_at", { ascending: false })
+      .limit(4)
+      .then(({ data }) => { setRecentNotes((data as RecentNote[]) || []); setLoaded(true); });
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const sameDay = localStorage.getItem("arth.timer.todayDate") === todayKey;
+    setFocus({
+      today: sameDay ? Number(localStorage.getItem("arth.timer.todayMin") || 0) : 0,
+      goal: Number(localStorage.getItem("arth.timer.goalMin") || 120),
+      streak: Number(localStorage.getItem("arth.timer.streak") || 0),
+    });
   }, []);
 
   const today = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+  const lastNote = recentNotes[0];
+  const goalPct = Math.min(100, Math.round((focus.today / Math.max(1, focus.goal)) * 100));
 
   return (
     <div className="mx-auto w-full max-w-2xl px-5 py-12 md:py-16 space-y-14 animate-fade-in">
@@ -29,75 +61,110 @@ export default function Dashboard() {
         <h1 className="text-display font-semibold mt-3 text-balance">
           {greet}, <span className="text-muted-foreground/80">{first}.</span>
         </h1>
-        <p className="text-muted-foreground mt-3 text-[15px] measure text-pretty">
-          A calm space to think, learn and build. Start where you left off, or ask Arth anything.
-        </p>
+        <p className="text-muted-foreground mt-3 text-[15px] measure text-pretty">{line}</p>
       </header>
 
-      {/* Today's focus — primary CTA */}
+      {/* Today's focus */}
       <section>
-        <SectionLabel>Today</SectionLabel>
-        <Link
-          to="/app/ai"
-          className="mt-3 flex items-center gap-4 rounded-lg border hairline bg-card px-5 py-4 transition-base hover:border-primary/30 hover:bg-card/80 group"
-        >
-          <div className="grid h-10 w-10 place-items-center rounded-md bg-primary/10 text-primary">
-            <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="text-[14px] font-medium">Ask Arth anything</div>
-            <div className="text-xs text-muted-foreground mt-0.5 truncate">
-              Explain a concept, summarise a chapter, or plan your day.
+        <SectionLabel>Today's focus</SectionLabel>
+        <div className="mt-3 rounded-xl border hairline bg-card px-5 py-5 sm:px-6 sm:py-6">
+          <h2 className="text-title font-semibold text-balance">
+            {lastNote?.subject || profile?.career_goal || "Choose something to learn"}
+          </h2>
+          <p className="text-sm text-muted-foreground mt-1.5 text-pretty">
+            {lastNote
+              ? `Continue: ${lastNote.title}`
+              : "Ask Arth a question, or open a blank page and start writing."}
+          </p>
+
+          <div className="mt-5">
+            <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+              <span>{focus.today} min studied today</span>
+              <span>{focus.goal} min goal</span>
+            </div>
+            <div className="mt-2 h-1 rounded-full bg-muted overflow-hidden">
+              <div className="h-full rounded-full bg-primary transition-base" style={{ width: `${goalPct}%` }} />
             </div>
           </div>
-          <kbd className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] text-muted-foreground/70 border hairline rounded px-1.5 py-0.5">⌘ K</kbd>
-          <ArrowUpRight className="h-4 w-4 text-muted-foreground/50 group-hover:text-primary transition-fast" strokeWidth={1.75} />
-        </Link>
-      </section>
 
-      {/* Rhythm strip */}
-      <section>
-        <SectionLabel>Rhythm</SectionLabel>
-        <div className="mt-3 grid grid-cols-3 divide-x hairline border hairline rounded-lg overflow-hidden bg-card">
-          <Metric icon={Flame} label="Streak" value="1" unit="day" tint="text-secondary" />
-          <Metric icon={Clock3} label="Focused today" value="0" unit="min" />
-          <Metric icon={Sparkles} label="Goal" value={profile?.career_goal || "—"} />
-        </div>
-      </section>
-
-      {/* Continue */}
-      <section>
-        <SectionLabel>Continue</SectionLabel>
-        <div className="mt-3 space-y-1">
-          <Row to="/app/notes" icon={Notebook} title="Notes" hint={recentNotes[0]?.title || "Start a fresh page"} />
-          <Row to="/app/documents" icon={FileText} title="Documents" hint="Upload a PDF, ask Arth about it" />
-          <Row to="/app/timer" icon={TimerReset} title="Focus" hint="A quiet 25-minute session" />
-          <Row to="/app/career" icon={Briefcase} title="Career" hint={profile?.career_goal ? "View your roadmap" : "Set your commerce path"} />
-        </div>
-      </section>
-
-      {/* Recent notes (if any) */}
-      {recentNotes.length > 0 && (
-        <section>
-          <div className="flex items-center justify-between">
-            <SectionLabel>Recent notes</SectionLabel>
-            <Link to="/app/notes" className="text-[11px] font-mono text-muted-foreground hover:text-foreground">View all →</Link>
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <Link
+              to={lastNote ? "/app/notes" : "/app/ai"}
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-md bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-fast hover:opacity-90"
+            >
+              Continue learning <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+            </Link>
+            <Link
+              to="/app/timer"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-md border hairline px-4 text-[13px] text-muted-foreground transition-fast hover:text-foreground hover:bg-muted/40"
+            >
+              Start focus session
+            </Link>
           </div>
-          <ul className="mt-3 border hairline rounded-lg overflow-hidden bg-card divide-y hairline">
+        </div>
+      </section>
+
+      {/* Continue learning */}
+      <section>
+        <div className="flex items-center justify-between">
+          <SectionLabel>Continue learning</SectionLabel>
+          {recentNotes.length > 0 && (
+            <Link to="/app/notes" className="text-[11px] font-mono text-muted-foreground hover:text-foreground">All notes</Link>
+          )}
+        </div>
+
+        {!loaded ? (
+          <div className="mt-3 space-y-1" aria-hidden>
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="h-14 rounded-md bg-muted/40 animate-pulse" />
+            ))}
+          </div>
+        ) : recentNotes.length === 0 ? (
+          <div className="mt-3 rounded-lg border hairline bg-card px-5 py-6">
+            <p className="text-[14px] font-medium">Nothing open yet.</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              Start a note, upload a document, or ask Arth to explain a topic.
+            </p>
+          </div>
+        ) : (
+          <ul className="mt-3 divide-y hairline">
             {recentNotes.map((n) => (
               <li key={n.id}>
-                <Link to="/app/notes" className="flex items-center justify-between px-4 py-3 text-sm hover:bg-muted/40 transition-fast group">
-                  <span className="truncate">{n.title}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground/40 group-hover:text-foreground" strokeWidth={1.75} />
+                <Link
+                  to="/app/notes"
+                  className="flex items-center gap-4 px-3 -mx-3 py-3.5 rounded-md hover:bg-muted/30 transition-fast group"
+                >
+                  <Notebook className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-fast" strokeWidth={1.75} />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[14px] font-medium truncate">{n.title || "Untitled"}</div>
+                    <div className="text-xs text-muted-foreground truncate">
+                      {n.subject ? `${n.subject} · ` : ""}Last opened {relative(n.updated_at)}
+                    </div>
+                  </div>
+                  <ArrowRight className="h-3.5 w-3.5 text-muted-foreground/30 group-hover:text-foreground transition-fast" strokeWidth={1.75} />
                 </Link>
               </li>
             ))}
           </ul>
-        </section>
-      )}
+        )}
+      </section>
+
+      {/* Quick actions */}
+      <section>
+        <SectionLabel>Quick actions</SectionLabel>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Action to="/app/ai" icon={MessageCircle} label="Ask Arth" />
+          <Action to="/app/notes" icon={Notebook} label="Create note" />
+          <Action to="/app/documents" icon={FileText} label="Analyze document" />
+          <Action to="/app/timer" icon={TimerReset} label="Start timer" />
+          <Action to="/app/mindmaps" icon={Network} label="Create mind map" />
+        </div>
+      </section>
 
       <footer className="pt-6 border-t hairline">
-        <p className="text-eyebrow">Think Arth. Think Ahead.</p>
+        <p className="text-eyebrow">
+          Think Arth. Think Ahead.{focus.streak > 0 ? ` · ${focus.streak} focus sessions so far` : ""}
+        </p>
       </footer>
     </div>
   );
@@ -107,32 +174,13 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   return <h2 className="text-eyebrow">{children}</h2>;
 }
 
-function Metric({ icon: Icon, label, value, unit, tint }: { icon: any; label: string; value: string; unit?: string; tint?: string }) {
-  return (
-    <div className="px-4 py-4">
-      <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] text-muted-foreground/70">
-        <Icon className={`h-3 w-3 ${tint || "text-primary"}`} strokeWidth={1.75} /> {label}
-      </div>
-      <div className="mt-2 font-display text-xl font-semibold tracking-tight truncate">
-        {value}
-        {unit && <span className="text-xs font-normal text-muted-foreground ml-1">{unit}</span>}
-      </div>
-    </div>
-  );
-}
-
-function Row({ to, icon: Icon, title, hint }: { to: string; icon: any; title: string; hint: string }) {
+function Action({ to, icon: Icon, label }: { to: string; icon: any; label: string }) {
   return (
     <Link
       to={to}
-      className="flex items-center gap-4 rounded-md px-3 py-3 -mx-3 hover:bg-muted/30 transition-fast group"
+      className="inline-flex min-h-[40px] items-center gap-2 rounded-md border hairline bg-card px-3 text-[13px] text-muted-foreground transition-fast hover:text-foreground hover:border-primary/30"
     >
-      <Icon className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-fast" strokeWidth={1.75} />
-      <div className="min-w-0 flex-1">
-        <div className="text-[14px] font-medium">{title}</div>
-        <div className="text-xs text-muted-foreground truncate">{hint}</div>
-      </div>
-      <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground/30 group-hover:text-foreground transition-fast" strokeWidth={1.75} />
+      <Icon className="h-3.5 w-3.5" strokeWidth={1.75} /> {label}
     </Link>
   );
 }
