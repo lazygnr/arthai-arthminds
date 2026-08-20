@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Emblem } from "@/components/Emblem";
-import { Play, Pause, RotateCcw, Snowflake, Flame, Target, Circle } from "lucide-react";
+import { Play, Pause, RotateCcw, Snowflake, Flame, Target, Circle, Waves, Sprout, Hourglass } from "lucide-react";
 
-type Theme = "ice" | "bonfire" | "goal" | "ring";
+type Theme = "ice" | "bonfire" | "goal" | "ring" | "ocean" | "tree" | "hourglass";
 const THEME_KEY = "arth.timer.theme";
 const STREAK_KEY = "arth.timer.streak";
 const GOAL_KEY = "arth.timer.goalMin";
@@ -64,9 +64,12 @@ export default function Timer() {
   const goalPct = Math.min(1, todayMin / goalMin);
 
   const themes: { id: Theme; label: string; icon: any }[] = [
-    { id: "ring", label: "Minimal Ring", icon: Circle },
+    { id: "ring", label: "Focus Ring", icon: Circle },
     { id: "ice", label: "Ice Cube", icon: Snowflake },
     { id: "bonfire", label: "Bonfire", icon: Flame },
+    { id: "ocean", label: "Ocean", icon: Waves },
+    { id: "tree", label: "Tree", icon: Sprout },
+    { id: "hourglass", label: "Hourglass", icon: Hourglass },
     { id: "goal", label: "Goal Meter", icon: Target },
   ];
 
@@ -87,6 +90,9 @@ export default function Timer() {
           {theme === "ring" && <RingVisual pct={pct} />}
           {theme === "ice" && <IceVisual pct={pct} />}
           {theme === "bonfire" && <BonfireVisual pct={pct} />}
+          {theme === "ocean" && <OceanVisual pct={pct} />}
+          {theme === "tree" && <TreeVisual pct={pct} />}
+          {theme === "hourglass" && <HourglassVisual pct={pct} />}
           {theme === "goal" && <GoalVisual pct={goalPct} />}
         </div>
         <div className="mt-6 font-display text-5xl tabular-nums tracking-tight">{fmt(remaining)}</div>
