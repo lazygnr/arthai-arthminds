@@ -1,0 +1,29 @@
+.arth-textlayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 1;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: transparent;
+}
+
+.arth-textlayer span,
+.arth-textlayer br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.arth-textlayer ::selection {
+  background: hsl(var(--primary) / 0.35);
+}
+
+.arth-textlayer .highlight {
+  background-color: hsl(var(--primary) / 0.3);
+  border-radius: 2px;
+}
