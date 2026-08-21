@@ -65,6 +65,168 @@ export type Database = {
         }
         Relationships: []
       }
+      document_analysis: {
+        Row: {
+          created_at: string
+          document_id: string
+          id: string
+          payload: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          document_id: string
+          id?: string
+          payload?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          document_id?: string
+          id?: string
+          payload?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "document_analysis_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: true
+            referencedRelation: "documents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      document_highlights: {
+        Row: {
+          created_at: string
+          document_id: string
+          highlight_type: string
+          id: string
+          note: string | null
+          page_number: number
+          selected_text: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          document_id: string
+          highlight_type?: string
+          id?: string
+          note?: string | null
+          page_number?: number
+          selected_text: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          document_id?: string
+          highlight_type?: string
+          id?: string
+          note?: string | null
+          page_number?: number
+          selected_text?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "document_highlights_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      document_messages: {
+        Row: {
+          content: string
+          created_at: string
+          document_id: string
+          id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          document_id: string
+          id?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          document_id?: string
+          id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "document_messages_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      documents: {
+        Row: {
+          created_at: string
+          error_message: string | null
+          extracted_text: string | null
+          file_path: string
+          file_size: number
+          id: string
+          last_opened_at: string | null
+          page_count: number
+          pinned: boolean
+          status: string
+          subject: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          error_message?: string | null
+          extracted_text?: string | null
+          file_path: string
+          file_size?: number
+          id?: string
+          last_opened_at?: string | null
+          page_count?: number
+          pinned?: boolean
+          status?: string
+          subject?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          error_message?: string | null
+          extracted_text?: string | null
+          file_path?: string
+          file_size?: number
+          id?: string
+          last_opened_at?: string | null
+          page_count?: number
+          pinned?: boolean
+          status?: string
+          subject?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       memories: {
         Row: {
           created_at: string
