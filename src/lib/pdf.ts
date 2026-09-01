@@ -7,7 +7,7 @@ export type PdfDoc = Awaited<ReturnType<typeof loadPdf>>;
 
 export function loadPdf(data: ArrayBuffer | Uint8Array | string) {
   const src = typeof data === "string" ? { url: data } : { data };
-  return pdfjsLib.getDocument({ ...src, isEvalSupported: false }).promise;
+  return pdfjsLib.getDocument({ ...src }).promise;
 }
 
 /** Extracts text per page, annotated with page markers the AI can cite. */

@@ -48,8 +48,16 @@ function fail(status: number, message: string) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
+  const jwt = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
+  if (!jwt) return fail(401, "Sign in to use Arth document intelligence.");
+  const userRes = await fetch(`${Deno.env.get("SUPABASE_URL")}/auth/v1/user`, {
+    headers: { Authorization: `Bearer ${jwt}`, apikey: Deno.env.get("SUPABASE_ANON_KEY") ?? "" },
+  });
+  if (!userRes.ok) return fail(401, "Your session has expired. Sign in again.");
+
   const key = Deno.env.get("LOVABLE_API_KEY");
   if (!key) return fail(500, "AI is not configured for this workspace.");
+
 
   try {
     const { mode, documents, question, history, allowGeneral } = await req.json();
