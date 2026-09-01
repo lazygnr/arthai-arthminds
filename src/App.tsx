@@ -14,6 +14,8 @@ import Notes from "./pages/Notes.tsx";
 import Memory from "./pages/Memory.tsx";
 import SettingsPage from "./pages/Settings.tsx";
 import ComingSoon from "./pages/ComingSoon.tsx";
+import Documents from "./pages/Documents.tsx";
+import DocumentWorkspace from "./pages/DocumentWorkspace.tsx";
 import { AuthProvider } from "@/lib/auth";
 import NotFound from "./pages/NotFound.tsx";
 import Terms from "./pages/legal/Terms.tsx";
