@@ -97,7 +97,7 @@ export default function Documents() {
         const pdf = await loadPdf(bytes);
         pageCount = pdf.numPages;
         ({ text } = await extractText(pdf));
-        await pdf.destroy();
+        await (pdf as unknown as { destroy: () => Promise<void> }).destroy();
       } catch {
         await supabase.from("documents").update({ status: "error", error_message: "We couldn't read this PDF." }).eq("id", id);
         await load();

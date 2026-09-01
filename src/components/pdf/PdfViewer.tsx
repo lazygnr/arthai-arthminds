@@ -69,7 +69,7 @@ export const PdfViewer = forwardRef<PdfViewerHandle, Props>(function PdfViewer(
       });
     return () => {
       cancelled = true;
-      docRef.current?.destroy?.();
+      (docRef.current as unknown as { destroy?: () => void })?.destroy?.();
       docRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -118,7 +118,7 @@ export const PdfViewer = forwardRef<PdfViewerHandle, Props>(function PdfViewer(
 
     layer.replaceChildren();
     const textContent = await p.getTextContent();
-    // @ts-expect-error TextLayer is available at runtime in pdfjs-dist v4+
+    // TextLayer is available at runtime in pdfjs-dist v4+
     const TextLayerCtor = pdfjsLib.TextLayer;
     if (TextLayerCtor) {
       const tl = new TextLayerCtor({ textContentSource: textContent, container: layer, viewport });
