@@ -19,7 +19,7 @@ import ReactMarkdown from "react-markdown";
 
 type DocRow = {
   id: string; user_id: string; title: string; file_path: string;
-  page_count: number; status: string; error_message: string | null; extracted_text: string | null;
+  page_count: number; subject: string | null; status: string; error_message: string | null; extracted_text: string | null;
 };
 type Highlight = {
   id: string; page_number: number; selected_text: string; highlight_type: string; note: string | null;
