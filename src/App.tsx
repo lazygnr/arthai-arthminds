@@ -27,6 +27,7 @@ import CookiesPage from "./pages/legal/Cookies.tsx";
 import Community from "./pages/legal/Community.tsx";
 import Trust from "./pages/legal/Trust.tsx";
 import About from "./pages/About.tsx";
+import MapPreview from "./pages/__MapPreview.tsx";
 import Timer from "./pages/Timer.tsx";
 import Me from "./pages/Me.tsx";
 import BlogIndex from "./pages/blog/BlogIndex.tsx";
@@ -53,6 +54,7 @@ const App = () => (
             <Route path="/legal/cookies" element={<CookiesPage />} />
             <Route path="/legal/community" element={<Community />} />
             <Route path="/legal/trust" element={<Trust />} />
+            <Route path="/__mmpreview" element={<MapPreview />} />
             <Route path="/about" element={<About />} />
             <Route path="/blog" element={<BlogIndex />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
