@@ -67,7 +67,9 @@ const App = () => (
               <Route path="admin/blog" element={<AdminBlog />} />
               <Route path="documents" element={<Documents />} />
               <Route path="documents/:id" element={<DocumentWorkspace />} />
-              <Route path="mindmaps" element={<ComingSoon title="Mind Maps" hint="Generate interactive maps from any topic." />} />
+              <Route path="mindmaps" element={<MindMaps />} />
+              <Route path="mindmaps/:id" element={<MindMapView />} />
+              <Route path="graph" element={<KnowledgeGraph />} />
               <Route path="career" element={<ComingSoon title="Career Hub" hint="Roadmaps, resume builder, calculators." />} />
               <Route path="news" element={<ComingSoon title="Commerce News" hint="Editorial briefings, explained simply." />} />
               <Route path="events" element={<ComingSoon title="Events" hint="Workshops, seminars, job fairs." />} />
