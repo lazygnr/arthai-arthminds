@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/sidebar";
 import {
   Notebook, Network, TimerReset, Briefcase, Newspaper, CalendarDays,
-  Settings, Home, Brain, LogOut, FileText, MessageCircle, IdCard,
+  Settings, Home, Brain, LogOut, FileText, MessageCircle, IdCard, Share2,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
