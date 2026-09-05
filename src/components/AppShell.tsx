@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/sidebar";
 import {
   Notebook, Network, TimerReset, Briefcase, Newspaper, CalendarDays,
-  Settings, Home, Brain, LogOut, FileText, MessageCircle, IdCard,
+  Settings, Home, Brain, LogOut, FileText, MessageCircle, IdCard, Share2,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -23,6 +23,7 @@ const navGroups = [
       { to: "/app/notes", label: "Notes", icon: Notebook },
       { to: "/app/documents", label: "Documents", icon: FileText },
       { to: "/app/mindmaps", label: "Mind Maps", icon: Network },
+      { to: "/app/graph", label: "Knowledge Graph", icon: Share2 },
       { to: "/app/timer", label: "Timer", icon: TimerReset },
     ],
   },

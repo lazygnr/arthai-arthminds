@@ -95,7 +95,7 @@ export default function MindMaps() {
           topic: title || null,
           source_kind: mode,
           source_id: mode === "topic" ? null : sourceId,
-          data: map as unknown as Record<string, unknown>,
+          data: JSON.parse(JSON.stringify(map)),
         })
         .select("id")
         .single();
