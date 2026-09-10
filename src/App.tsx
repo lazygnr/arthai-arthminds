@@ -72,7 +72,7 @@ const App = () => (
               <Route path="mindmaps/:id" element={<MindMapView />} />
               <Route path="graph" element={<KnowledgeGraph />} />
               <Route path="career" element={<CareerHub />} />
-              <Route path="news" element={<ComingSoon title="Commerce News" hint="Editorial briefings, explained simply." />} />
+              <Route path="news" element={<News />} />
               <Route path="events" element={<ComingSoon title="Events" hint="Workshops, seminars, job fairs." />} />
             </Route>
             <Route path="*" element={<NotFound />} />
