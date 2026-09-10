@@ -66,7 +66,7 @@ Deno.serve(async (req) => {
     const settled = await Promise.allSettled(
       FEEDS.map(async (f) => {
         const r = await fetch(f.url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; ArthAI/1.0)" } });
-        if (!r.ok) throw new Error(`feed ${r.status}`);
+        if (!r.ok) throw new Error(`feed ${f.source} ${r.status}`);
         return parseItems(await r.text(), f.source, f.category);
       }),
     );
