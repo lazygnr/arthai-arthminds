@@ -3,7 +3,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const FEEDS: { url: string; source: string; category: string }[] = [
   { url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", source: "Economic Times", category: "Markets" },
-  { url: "https://www.moneycontrol.com/rss/business.xml", source: "Moneycontrol", category: "Corporate" },
+  { url: "https://www.livemint.com/rss/companies", source: "Mint", category: "Corporate" },
   { url: "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms", source: "Economic Times", category: "Economy" },
   { url: "https://www.rbi.org.in/pressreleases_rss.xml", source: "RBI", category: "Policy" },
 ];
