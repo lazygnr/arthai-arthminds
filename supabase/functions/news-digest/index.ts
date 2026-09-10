@@ -72,6 +72,7 @@ Deno.serve(async (req) => {
     );
     const raw = settled.flatMap((s) => (s.status === "fulfilled" ? s.value : []));
     const feedCount = settled.filter((s) => s.status === "fulfilled" && s.value.length).length;
+    console.log("feeds:", settled.map((s, i) => s.status === "fulfilled" ? `${FEEDS[i].source}:${s.value.length}` : `${FEEDS[i].source}:ERR ${s.reason}`).join(", "));
     if (!raw.length) return fail(502, "The news sources are unreachable right now. Try again later.");
 
     const picked = raw.slice(0, 14);
