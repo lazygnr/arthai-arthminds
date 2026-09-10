@@ -371,6 +371,30 @@ export type Database = {
         }
         Relationships: []
       }
+      news_digest: {
+        Row: {
+          created_at: string
+          digest_date: string
+          feed_count: number
+          id: string
+          items: Json
+        }
+        Insert: {
+          created_at?: string
+          digest_date: string
+          feed_count?: number
+          id?: string
+          items?: Json
+        }
+        Update: {
+          created_at?: string
+          digest_date?: string
+          feed_count?: number
+          id?: string
+          items?: Json
+        }
+        Relationships: []
+      }
       notes: {
         Row: {
           content: string | null
