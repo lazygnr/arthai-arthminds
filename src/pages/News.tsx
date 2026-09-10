@@ -63,7 +63,7 @@ export default function News() {
       user_id: user.id,
       title: item.title.slice(0, 120),
       content,
-      tags: ["news", item.category.toLowerCase()],
+      subject: item.category,
     });
     if (error) {
       toast({ title: "Could not save", description: error.message, variant: "destructive" });
