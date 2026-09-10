@@ -1,53 +1,28 @@
-# Arth AI — Premium Polish V1
+# Arth A.I V1.1 — Remaining Phases (6 to 8)
 
-This is a very large scope. To ship meaningful quality instead of thin coverage, I'll work in focused waves. Each wave is self-contained, ships something you can feel, and doesn't destabilize what already works. Pick the order or say "all in order" and I'll roll through them.
+Done so far: PDF Intelligence (upload, viewer, analysis, chat, highlights), Mind Maps, Knowledge Graph, Career Hub (tracks, roadmaps, AI plans, SIP/EMI calculators). Still open: finance news, jobs, resume and interview prep, and final integration.
 
-## Wave 1 — Design system reset (foundation for everything else)
-The single highest-leverage change. Without this, later polish won't compound.
-- Tighten `index.css` tokens: calmer background, refined surface layers, hairline borders, one accent (electric blue), one warm text hierarchy
-- Typography scale: display / title / body / mono, generous line-height, readable measure (65–75ch)
-- Spacing scale + container widths for reading, chat, dashboard
-- Remove decorative gradients and heavy glass; keep glass as accent only
-- Motion tokens: durations, easings, `prefers-reduced-motion` respected globally
-- Focus ring, selection color, scrollbar polish
+## Phase 6 — Commerce & Finance News (`/app/news`)
+Replace the "Commerce News" placeholder with a real briefing page.
+- A `news-digest` edge function that fetches a few reputable Indian business RSS feeds (Economic Times markets, Moneycontrol, RBI/SEBI press releases) server-side, so no fabricated headlines ever appear
+- Arth summarises each item in plain student language with a "why this matters for a commerce student" line, via the existing AI gateway
+- Category chips (Markets, Economy, Policy, Corporate), cached daily digest so repeat visits are instant and cheap
+- Graceful fallback if a feed is unreachable: show what loaded, never invent news
 
-## Wave 2 — App shell + Dashboard
-Make the post-login moment feel like a workspace, not a marketing page.
-- Refined sidebar: quieter labels, better active state, collapsed density
-- Header: greeting-aware time chip, Arth ID handle, command hint (⌘K placeholder)
-- New Dashboard: "Good morning, {name}", Today's Focus, Continue Learning, Recent Notes, Recent Documents, Recent Chats, Streak strip, Career progress — one calm column with restrained cards, not a grid of tiles
+## Phase 6b — Jobs, Resume and Interview Prep (inside Career Hub)
+- Jobs board: curated, clearly-labelled exam and vacancy trackers (ICAI, ICSI, bank exams, internships) with links out, stored in a small table so they stay editable
+- Resume builder: a clean one-page template that pulls the student's Arth ID profile (name, degree, goal, skills), renders a print-ready PDF via the browser, and stores the draft
+- Interview prep: pick a path, Arth generates 10 likely questions with model answer frameworks, plus a mock-answer mode that gives feedback on the student's own answer
 
-## Wave 3 — Arth AI chat reading experience
-- Wider reading column, better paragraph rhythm, refined markdown (headings, lists, quotes, tables, callouts, code with syntax highlight + collapse, KaTeX math)
-- Message actions: copy, regenerate, pin
-- Conversation list: search, rename, pin, delete, group by recency
-- Streaming polish + subtle typing shimmer (AI Elements)
-
-## Wave 4 — Notes
-- Distraction-free editor, minimal floating toolbar, autosave indicator, keyboard shortcuts, pinned + favorites + recently edited, folder/subject sidebar, backlinks (simple `[[title]]`)
-
-## Wave 5 — Timer
-- Visual focus modes (ice cube, bonfire, tree, sunrise, hourglass, candle, ring, tide)
-- Ambient audio toggle, today's goal, session summary, streak insights (hours, topics, notes, docs), GitHub-style heatmap
-
-## Wave 6 — Landing page distillation
-- Cut sections that don't answer: What / Why / Can do / Trust / Start
-- Reduce animations and gradients, tighten hero, keep the interactive chat preview but calmer
-
-## Wave 7 — Trust, Security, Accessibility pass
-- Trust Center index page linking Privacy, Terms, Cookies, Responsible AI, Security, Transparency, Contact, Roadmap, Founders
-- Security headers via `index.html` meta (CSP where feasible client-side), input validation with zod on all forms, confirm RLS coverage on existing tables
-- A11y: focus-visible everywhere, ARIA on icon buttons, reduced-motion, scalable text, contrast audit
-
-## Waves I will NOT do unless you ask
-- PDF Intelligence, Mind Maps, Career Hub, Admin analytics/moderation/waitlist/feature-flags, 2FA, device sessions, virus scanning, offline PWA — these are new product surfaces, not polish, and each is multi-day work. Say the word and I'll plan them separately.
-
-## Suggested order
-Wave 1 → 2 → 3 → 4 → 6 → 5 → 7. Waves 1–3 give you 80% of the "feels premium" delta.
+## Phase 7 — Cross-feature integration pass
+- Dashboard "Today's Focus" can pull the day's news digest and the active career plan step
+- News items and interview answers get "Save to Notes"
+- Knowledge Graph optionally includes concepts from saved news notes
+- Final sweep: no em dashes in visible text, consistent empty/loading/error states, mobile check on all new pages
 
 ## Technical notes
-- No schema changes required for waves 1–6. Wave 3 pin/rename needs a small `conversations` table if not present — I'll check first and migrate only if needed.
-- Uses existing shadcn + Tailwind tokens; no new heavy deps beyond `react-syntax-highlighter` and `katex` for chat (wave 3).
-- All work stays in `src/`; auto-generated Supabase files untouched.
+- New tables (`job_listings`, `resume_drafts`) get RLS + GRANTs; news digest is cached in a small table to limit RSS/AI calls
+- One new edge function (`news-digest`); resume/interview reuse the existing `chat` function
+- Authentication, onboarding and existing pages untouched
 
-Reply with the wave order (e.g. "1, 2, 3" or "all in order"), or tell me to start with Wave 1 now.
+Order: Phase 6 news first, then 6b jobs/resume/interview, then 7. Say "go" and I start with news.
