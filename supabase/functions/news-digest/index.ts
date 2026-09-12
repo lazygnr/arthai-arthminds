@@ -1,12 +1,11 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const GN = "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=";
 const FEEDS: { url: string; source: string; category: string }[] = [
-  { url: GN + encodeURIComponent("india stock market OR NSE OR BSE OR Sensex when:1d"), source: "Google News", category: "Markets" },
-  { url: GN + encodeURIComponent("india economy OR GDP OR inflation OR RBI rate when:1d"), source: "Google News", category: "Economy" },
-  { url: GN + encodeURIComponent("RBI OR SEBI OR GST OR budget policy india when:1d"), source: "Google News", category: "Policy" },
-  { url: GN + encodeURIComponent("india corporate earnings OR IPO OR merger business when:1d"), source: "Google News", category: "Corporate" },
+  { url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", source: "Economic Times", category: "Markets" },
+  { url: "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms", source: "Economic Times", category: "Economy" },
+  { url: "https://www.livemint.com/rss/companies", source: "Mint", category: "Corporate" },
+  { url: "https://www.rbi.org.in/pressreleases_rss.xml", source: "RBI", category: "Policy" },
 ];
 
 function fail(status: number, message: string) {
@@ -67,9 +66,14 @@ Deno.serve(async (req) => {
   try {
     const settled = await Promise.allSettled(
       FEEDS.map(async (f) => {
-        const r = await fetch(f.url, { headers: { "Accept": "application/rss+xml, application/xml, text/xml, */*" } });
+        const bridge = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`;
+        const r = await fetch(bridge);
         if (!r.ok) throw new Error(`feed ${f.source} ${r.status}`);
-        return parseItems(await r.text(), f.source, f.category);
+        const data = await r.json();
+        if (data.status !== "ok" || !Array.isArray(data.items)) throw new Error(`feed ${f.source} bad payload`);
+        return (data.items as { title?: string; link?: string }[]).slice(0, 8)
+          .filter((it) => it.title && it.link)
+          .map((it) => ({ title: String(it.title), link: String(it.link), source: f.source, category: f.category }));
       }),
     );
     const raw = settled.flatMap((s) => (s.status === "fulfilled" ? s.value : []));
