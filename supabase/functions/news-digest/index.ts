@@ -75,7 +75,11 @@ Deno.serve(async (req) => {
     const raw = settled.flatMap((s) => (s.status === "fulfilled" ? s.value : []));
     const feedCount = settled.filter((s) => s.status === "fulfilled" && s.value.length).length;
     console.log("feeds:", settled.map((s, i) => s.status === "fulfilled" ? `${FEEDS[i].source}:${s.value.length}` : `${FEEDS[i].source}:ERR ${s.reason}`).join(", "));
-    if (!raw.length) return fail(502, "The news sources are unreachable right now. Try again later.");
+    if (!raw.length) {
+      const detail = settled.map((s, i) => s.status === "fulfilled" ? `${FEEDS[i].category}:${s.value.length}` : `${FEEDS[i].category}:ERR ${String(s.reason).slice(0, 80)}`).join(" | ");
+      console.log("feed failure detail:", detail);
+      return fail(502, `The news sources are unreachable right now. Try again later. [${detail}]`);
+    }
 
     const picked = raw.slice(0, 14);
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
