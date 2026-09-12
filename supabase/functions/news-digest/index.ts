@@ -3,9 +3,11 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const FEEDS: { url: string; source: string; category: string }[] = [
   { url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", source: "Economic Times", category: "Markets" },
-  { url: "https://www.livemint.com/rss/companies", source: "Mint", category: "Corporate" },
   { url: "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms", source: "Economic Times", category: "Economy" },
+  { url: "https://www.livemint.com/rss/companies", source: "Mint", category: "Corporate" },
   { url: "https://www.rbi.org.in/pressreleases_rss.xml", source: "RBI", category: "Policy" },
+  { url: "https://feeds.feedburner.com/ndtvprofit-latest", source: "NDTV Profit", category: "Markets" },
+  { url: "https://www.thehindubusinessline.com/feeder/default.rss", source: "BusinessLine", category: "Corporate" },
 ];
 
 function fail(status: number, message: string) {
@@ -18,15 +20,16 @@ function fail(status: number, message: string) {
 function tag(xml: string, name: string): string {
   const m = xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, "i"));
   if (!m) return "";
-  return m[1].replace(/<!\\[CDATA\\[|\\]\\]>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\\s+/g, " ").trim();
+  return m[1].replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 }
 
-function parseItems(xml: string, source: string, category: string) {
+function parseItems(xml: string, _feedSource: string, category: string) {
   const items: { title: string; link: string; source: string; category: string }[] = [];
   const blocks = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
   for (const b of blocks.slice(0, 8)) {
-    const title = tag(b, "title");
+    const title = tag(b, "title").replace(/ - [^-]+$/, "").trim();
     const link = tag(b, "link");
+    const source = tag(b, "source") || _feedSource;
     if (title && link) items.push({ title, link, source, category });
   }
   return items;
@@ -65,7 +68,7 @@ Deno.serve(async (req) => {
   try {
     const settled = await Promise.allSettled(
       FEEDS.map(async (f) => {
-        const r = await fetch(f.url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; ArthAI/1.0)", "Accept-Encoding": "gzip, deflate", "Accept": "application/rss+xml, application/xml, text/xml, */*" } });
+        const r = await fetch(f.url, { signal: AbortSignal.timeout(15000) });
         if (!r.ok) throw new Error(`feed ${f.source} ${r.status}`);
         return parseItems(await r.text(), f.source, f.category);
       }),
@@ -73,7 +76,11 @@ Deno.serve(async (req) => {
     const raw = settled.flatMap((s) => (s.status === "fulfilled" ? s.value : []));
     const feedCount = settled.filter((s) => s.status === "fulfilled" && s.value.length).length;
     console.log("feeds:", settled.map((s, i) => s.status === "fulfilled" ? `${FEEDS[i].source}:${s.value.length}` : `${FEEDS[i].source}:ERR ${s.reason}`).join(", "));
-    if (!raw.length) return fail(502, "The news sources are unreachable right now. Try again later.");
+    if (!raw.length) {
+      const detail = settled.map((s, i) => s.status === "fulfilled" ? `${FEEDS[i].category}:${s.value.length}` : `${FEEDS[i].category}:ERR ${String(s.reason).slice(0, 80)}`).join(" | ");
+      console.log("feed failure detail:", detail);
+      return fail(502, `The news sources are unreachable right now. Try again later. [${detail}]`);
+    }
 
     const picked = raw.slice(0, 14);
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
