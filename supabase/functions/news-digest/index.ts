@@ -1,11 +1,12 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+const GN = "https://news.google.com/rss/search?hl=en-IN&gl=IN&ceid=IN:en&q=";
 const FEEDS: { url: string; source: string; category: string }[] = [
-  { url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", source: "Economic Times", category: "Markets" },
-  { url: "https://www.livemint.com/rss/companies", source: "Mint", category: "Corporate" },
-  { url: "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms", source: "Economic Times", category: "Economy" },
-  { url: "https://www.rbi.org.in/pressreleases_rss.xml", source: "RBI", category: "Policy" },
+  { url: GN + encodeURIComponent("india stock market OR NSE OR BSE OR Sensex when:1d"), source: "Google News", category: "Markets" },
+  { url: GN + encodeURIComponent("india economy OR GDP OR inflation OR RBI rate when:1d"), source: "Google News", category: "Economy" },
+  { url: GN + encodeURIComponent("RBI OR SEBI OR GST OR budget policy india when:1d"), source: "Google News", category: "Policy" },
+  { url: GN + encodeURIComponent("india corporate earnings OR IPO OR merger business when:1d"), source: "Google News", category: "Corporate" },
 ];
 
 function fail(status: number, message: string) {
@@ -21,12 +22,13 @@ function tag(xml: string, name: string): string {
   return m[1].replace(/<!\\[CDATA\\[|\\]\\]>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\\s+/g, " ").trim();
 }
 
-function parseItems(xml: string, source: string, category: string) {
+function parseItems(xml: string, _feedSource: string, category: string) {
   const items: { title: string; link: string; source: string; category: string }[] = [];
   const blocks = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
   for (const b of blocks.slice(0, 8)) {
-    const title = tag(b, "title");
+    const title = tag(b, "title").replace(/ - [^-]+$/, "").trim();
     const link = tag(b, "link");
+    const source = tag(b, "source") || _feedSource;
     if (title && link) items.push({ title, link, source, category });
   }
   return items;
