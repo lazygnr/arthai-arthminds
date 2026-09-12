@@ -6,6 +6,8 @@ const FEEDS: { url: string; source: string; category: string }[] = [
   { url: "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms", source: "Economic Times", category: "Economy" },
   { url: "https://www.livemint.com/rss/companies", source: "Mint", category: "Corporate" },
   { url: "https://www.rbi.org.in/pressreleases_rss.xml", source: "RBI", category: "Policy" },
+  { url: "https://feeds.feedburner.com/ndtvprofit-latest", source: "NDTV Profit", category: "Markets" },
+  { url: "https://www.thehindubusinessline.com/feeder/default.rss", source: "BusinessLine", category: "Corporate" },
 ];
 
 function fail(status: number, message: string) {
@@ -66,14 +68,9 @@ Deno.serve(async (req) => {
   try {
     const settled = await Promise.allSettled(
       FEEDS.map(async (f) => {
-        const bridge = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`;
-        const r = await fetch(bridge);
+        const r = await fetch(f.url, { signal: AbortSignal.timeout(15000) });
         if (!r.ok) throw new Error(`feed ${f.source} ${r.status}`);
-        const data = await r.json();
-        if (data.status !== "ok" || !Array.isArray(data.items)) throw new Error(`feed ${f.source} bad payload`);
-        return (data.items as { title?: string; link?: string }[]).slice(0, 8)
-          .filter((it) => it.title && it.link)
-          .map((it) => ({ title: String(it.title), link: String(it.link), source: f.source, category: f.category }));
+        return parseItems(await r.text(), f.source, f.category);
       }),
     );
     const raw = settled.flatMap((s) => (s.status === "fulfilled" ? s.value : []));
