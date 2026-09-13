@@ -20,6 +20,9 @@ import MindMaps from "./pages/MindMaps.tsx";
 import MindMapView from "./pages/MindMapView.tsx";
 import KnowledgeGraph from "./pages/KnowledgeGraph.tsx";
 import CareerHub from "./pages/CareerHub.tsx";
+import Jobs from "./pages/Jobs.tsx";
+import ResumeBuilder from "./pages/ResumeBuilder.tsx";
+import InterviewPrep from "./pages/InterviewPrep.tsx";
 import News from "./pages/News.tsx";
 import { AuthProvider } from "@/lib/auth";
 import NotFound from "./pages/NotFound.tsx";
@@ -73,6 +76,9 @@ const App = () => (
               <Route path="mindmaps/:id" element={<MindMapView />} />
               <Route path="graph" element={<KnowledgeGraph />} />
               <Route path="career" element={<CareerHub />} />
+              <Route path="career/jobs" element={<Jobs />} />
+              <Route path="career/resume" element={<ResumeBuilder />} />
+              <Route path="career/interview" element={<InterviewPrep />} />
               <Route path="news" element={<News />} />
               <Route path="events" element={<ComingSoon title="Events" hint="Workshops, seminars, job fairs." />} />
             </Route>

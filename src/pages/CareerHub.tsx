@@ -5,7 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { Briefcase, Calculator, Compass, Loader2, Save, Sparkles } from "lucide-react";
+import { Briefcase, Calculator, Compass, FileText, Loader2, MessageSquare, Save, Sparkles } from "lucide-react";
 
 type Track = {
   id: string;
@@ -328,6 +328,23 @@ Return markdown with: a short reality check, a month by month plan (Month 1 to M
           </article>
         </section>
       )}
+
+      <section className="space-y-4">
+        <h2 className="text-sm font-medium">Career tools</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[
+            { to: "/app/career/jobs", icon: Briefcase, title: "Jobs and vacancies", desc: "Official portals for banking, government and professional placements." },
+            { to: "/app/career/resume", icon: FileText, title: "Resume builder", desc: "Draft a clean resume, preview it and print to PDF." },
+            { to: "/app/career/interview", icon: MessageSquare, title: "Interview prep", desc: "Likely questions, answer frameworks and feedback." },
+          ].map((c) => (
+            <Link key={c.to} to={c.to} className="group rounded-2xl border border-border/60 bg-card p-5 transition-colors hover:border-primary/40">
+              <c.icon className="h-5 w-5 text-primary" />
+              <div className="mt-3 text-sm font-medium group-hover:text-primary">{c.title}</div>
+              <p className="mt-1 text-xs text-muted-foreground">{c.desc}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section className="space-y-4">
         <h2 className="text-sm font-medium">Finance calculators</h2>
