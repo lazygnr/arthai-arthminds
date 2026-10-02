@@ -13,6 +13,8 @@ import {
   Settings, Home, Brain, LogOut, FileText, MessageCircle, IdCard, Share2,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { ShieldCheck } from "lucide-react";
+import { useIsAdmin } from "@/pages/Admin";
 
 const navGroups = [
   {
@@ -50,7 +52,7 @@ const navGroups = [
   },
 ];
 
-const allItems = navGroups.flatMap((g) => g.items);
+const allItems = [...navGroups.flatMap((g) => g.items), { to: "/app/admin", label: "Admin", end: false }];
 
 const mobileNav = [
   { to: "/app", label: "Home", icon: Home, end: true },
@@ -62,13 +64,15 @@ const mobileNav = [
 
 function AppSidebar() {
   const { profile, signOut } = useAuth();
+  const isAdmin = useIsAdmin();
+  const groups = isAdmin ? [...navGroups, { label: "Admin", items: [{ to: "/app/admin", label: "Admin", icon: ShieldCheck, end: true }] }] : navGroups;
   return (
     <Sidebar collapsible="icon" className="border-r hairline">
       <SidebarContent className="bg-sidebar">
         <div className="px-3 py-4 border-b hairline">
           <Logo size="sm" to="/app" />
         </div>
-        {navGroups.map((group) => (
+        {groups.map((group) => (
           <SidebarGroup key={group.label} className="px-2 pt-3">
             <div className="px-2 mb-1.5 text-[10px] font-mono uppercase tracking-[0.18em] text-muted-foreground/70">
               {group.label}

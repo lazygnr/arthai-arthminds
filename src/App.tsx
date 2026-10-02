@@ -38,6 +38,7 @@ import BlogIndex from "./pages/blog/BlogIndex.tsx";
 import BlogPost from "./pages/blog/BlogPost.tsx";
 import AdminBlog from "./pages/blog/AdminBlog.tsx";
 import { CookieConsent } from "@/components/CookieConsent";
+import Admin from "./pages/Admin.tsx";
 
 const queryClient = new QueryClient();
 
@@ -69,6 +70,7 @@ const App = () => (
               <Route path="settings" element={<SettingsPage />} />
               <Route path="me" element={<Me />} />
               <Route path="timer" element={<Timer />} />
+              <Route path="admin" element={<Admin />} />
               <Route path="admin/blog" element={<AdminBlog />} />
               <Route path="documents" element={<Documents />} />
               <Route path="documents/:id" element={<DocumentWorkspace />} />
