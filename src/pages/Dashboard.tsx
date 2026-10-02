@@ -25,6 +25,7 @@ export default function Dashboard() {
   const [recentNotes, setRecentNotes] = useState<RecentNote[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [focus, setFocus] = useState({ today: 0, goal: 120, streak: 0 });
+  const [briefing, setBriefing] = useState<{ title: string; category: string }[]>([]);
   const hour = new Date().getHours();
   const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const line =
@@ -40,6 +41,15 @@ export default function Dashboard() {
       .order("updated_at", { ascending: false })
       .limit(4)
       .then(({ data }) => { setRecentNotes((data as RecentNote[]) || []); setLoaded(true); });
+    supabase
+      .from("news_digest")
+      .select("items")
+      .order("digest_date", { ascending: false })
+      .limit(1)
+      .then(({ data }) => {
+        const items = (data?.[0]?.items as { title: string; category: string }[] | undefined) || [];
+        setBriefing(items.slice(0, 3));
+      });
     const todayKey = new Date().toISOString().slice(0, 10);
     const sameDay = localStorage.getItem("arth.timer.todayDate") === todayKey;
     setFocus({
