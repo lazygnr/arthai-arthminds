@@ -60,7 +60,7 @@ export default function Admin() {
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={load}><RefreshCw className="h-4 w-4" /> Refresh</Button>
-          <Button asChild size="sm"><Link to="/admin/blog"><PenSquare className="h-4 w-4" /> Manage blog</Link></Button>
+          <Button asChild size="sm"><Link to="/app/admin/blog"><PenSquare className="h-4 w-4" /> Manage blog</Link></Button>
         </div>
       </header>
 
@@ -93,7 +93,7 @@ export default function Admin() {
             <div className="text-sm font-medium mb-3">Blog</div>
             <div className="flex justify-between text-sm py-1"><span className="text-muted-foreground">Published</span><span>{data.posts_published}</span></div>
             <div className="flex justify-between text-sm py-1"><span className="text-muted-foreground">Drafts</span><span>{data.posts_draft}</span></div>
-            <Link to="/admin/blog" className="mt-3 inline-block text-sm text-primary">Open blog editor</Link>
+            <Link to="/app/admin/blog" className="mt-3 inline-block text-sm text-primary">Open blog editor</Link>
           </div>
         </section>
       )}
