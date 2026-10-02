@@ -4,7 +4,7 @@ import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import {
   MessageCircle, Notebook, TimerReset, Network,
-  ArrowRight, FileText,
+  ArrowRight, FileText, Newspaper,
 } from "lucide-react";
 
 type RecentNote = { id: string; title: string; subject: string | null; updated_at: string };
@@ -113,6 +113,33 @@ export default function Dashboard() {
           </div>
         </div>
       </section>
+
+      {/* Today's briefing */}
+      {briefing.length > 0 && (
+        <section>
+          <div className="flex items-center justify-between">
+            <SectionLabel>Today's briefing</SectionLabel>
+            <Link to="/app/news" className="text-[11px] font-mono text-muted-foreground hover:text-foreground">All news</Link>
+          </div>
+          <ul className="mt-3 divide-y hairline">
+            {briefing.map((b) => (
+              <li key={b.title}>
+                <Link
+                  to="/app/news"
+                  className="flex items-center gap-4 px-3 -mx-3 py-3.5 rounded-md hover:bg-muted/30 transition-fast group"
+                >
+                  <Newspaper className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-fast" strokeWidth={1.75} />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[14px] font-medium truncate">{b.title}</div>
+                    <div className="text-xs text-muted-foreground">{b.category}</div>
+                  </div>
+                  <ArrowRight className="h-3.5 w-3.5 text-muted-foreground/30 group-hover:text-foreground transition-fast" strokeWidth={1.75} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Continue learning */}
       <section>
