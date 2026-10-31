@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -27,7 +27,7 @@ const Bar = ({ w, a = 0.14, h = "h-1.5" }: { w: string; a?: number; h?: string }
   <div className={`${h} rounded-full`} style={{ width: w, background: `hsl(var(--background) / ${a})` }} />
 );
 
-const Chip = ({ children, active = false }: { children: React.ReactNode; active?: boolean }) => (
+const Chip = ({ children, active = false }: { children: ReactNode; active?: boolean }) => (
   <span
     className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-mono uppercase tracking-wider"
     style={active
@@ -181,7 +181,7 @@ function CareerScreen() {
   );
 }
 
-const SCREENS: Record<FeatureKey, () => JSX.Element> = {
+const SCREENS: Record<FeatureKey, () => ReactNode> = {
   tutor: TutorScreen,
   notes: NotesScreen,
   pdf: PdfScreen,
