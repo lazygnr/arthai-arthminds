@@ -192,7 +192,7 @@ const SCREENS: Record<FeatureKey, () => ReactNode> = {
 
 /* ---------- Device frames ---------- */
 
-function LaptopFrame({ children }: { children: React.ReactNode }) {
+function LaptopFrame({ children }: { children: ReactNode }) {
   return (
     <div className="relative mx-auto w-full max-w-3xl select-none" style={{ perspective: "1200px" }}>
       <motion.div
@@ -221,7 +221,7 @@ function LaptopFrame({ children }: { children: React.ReactNode }) {
   );
 }
 
-function PhoneFrame({ children }: { children: React.ReactNode }) {
+function PhoneFrame({ children }: { children: ReactNode }) {
   return (
     <div className="relative mx-auto w-[248px] sm:w-[280px] select-none" style={{ perspective: "1200px" }}>
       <motion.div
