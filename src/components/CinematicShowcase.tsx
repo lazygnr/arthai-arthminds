@@ -199,11 +199,10 @@ function LaptopFrame({ children }: { children: ReactNode }) {
         initial={{ opacity: 0, y: 40, rotateX: 8 }} animate={{ opacity: 1, y: 0, rotateX: 0 }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}>
         {/* Lid */}
-        <div className="mx-auto w-[92%] rounded-t-[1.1rem] border border-white/10 p-1.5 pb-0 shadow-[var(--shadow-elegant)]"
-          style={{ background: "hsl(var(--foreground))" }}>
+        <div className="mx-auto w-[92%] rounded-t-[1.1rem] border border-white/10 p-1.5 pb-0 bg-black shadow-[var(--shadow-elegant)]">
           {/* Camera notch bar */}
           <div className="flex justify-center py-1.5">
-            <div className="h-1 w-10 rounded-full" style={{ background: "hsl(var(--background) / 0.12)" }} />
+            <div className="h-1 w-10 rounded-full bg-white/15" />
           </div>
           <div className="relative aspect-[16/10] overflow-hidden rounded-b-[0.7rem]"
             style={{ background: "hsl(var(--foreground))", color: "hsl(var(--background))" }}>
@@ -211,10 +210,8 @@ function LaptopFrame({ children }: { children: ReactNode }) {
           </div>
         </div>
         {/* Base */}
-        <div className="relative mx-auto h-3.5 w-full rounded-b-[1.1rem] rounded-t-sm"
-          style={{ background: "hsl(var(--foreground) / 0.92)" }}>
-          <div className="absolute left-1/2 top-0 h-1.5 w-24 -translate-x-1/2 rounded-b-md"
-            style={{ background: "hsl(var(--background) / 0.12)" }} />
+        <div className="relative mx-auto h-3.5 w-full rounded-b-[1.1rem] rounded-t-sm bg-neutral-900 border-x border-b border-white/10">
+          <div className="absolute left-1/2 top-0 h-1.5 w-24 -translate-x-1/2 rounded-b-md bg-white/10" />
         </div>
       </motion.div>
     </div>
@@ -227,27 +224,25 @@ function PhoneFrame({ children }: { children: ReactNode }) {
       <motion.div
         initial={{ opacity: 0, y: 40, rotateX: 8 }} animate={{ opacity: 1, y: 0, rotateX: 0 }}
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}>
-        <div className="rounded-[2.4rem] border border-white/10 p-2 shadow-[var(--shadow-elegant)]"
-          style={{ background: "hsl(var(--foreground))" }}>
+        <div className="rounded-[2.4rem] border border-white/10 p-2 bg-black shadow-[var(--shadow-elegant)]">
           <div className="relative aspect-[9/18.5] overflow-hidden rounded-[1.9rem]"
             style={{ background: "hsl(var(--foreground))", color: "hsl(var(--background))" }}>
             {/* Dynamic island */}
-            <div className="absolute left-1/2 top-2 z-20 h-4 w-14 -translate-x-1/2 rounded-full"
-              style={{ background: "hsl(var(--background) / 0.14)" }} />
+            <div className="absolute left-1/2 top-2 z-20 h-4 w-14 -translate-x-1/2 rounded-full bg-white/15" />
             {/* Status row */}
             <div className="absolute inset-x-0 top-2.5 z-10 flex items-center justify-between px-5 text-[8px] font-medium opacity-70">
               <span>9:41</span>
               <span className="flex items-center gap-1">
-                <span className="h-1.5 w-3 rounded-[2px]" style={{ background: "hsl(var(--background) / 0.4)" }} />
-                <span className="h-2 w-4 rounded-[3px] border" style={{ borderColor: "hsl(var(--background) / 0.4)" }} />
+                <span className="h-1.5 w-3 rounded-[2px] bg-white/40" />
+                <span className="h-2 w-4 rounded-[3px] border border-white/40" />
               </span>
             </div>
             <div className="absolute inset-0 pt-8">{children}</div>
           </div>
         </div>
         {/* Side buttons */}
-        <div className="absolute -right-[3px] top-24 h-10 w-[3px] rounded-r-md" style={{ background: "hsl(var(--foreground))" }} />
-        <div className="absolute -left-[3px] top-20 h-6 w-[3px] rounded-l-md" style={{ background: "hsl(var(--foreground))" }} />
+        <div className="absolute -right-[3px] top-24 h-10 w-[3px] rounded-r-md bg-white/15" />
+        <div className="absolute -left-[3px] top-20 h-6 w-[3px] rounded-l-md bg-white/15" />
       </motion.div>
     </div>
   );
@@ -286,6 +281,9 @@ export function CinematicShowcase() {
   const pick = (i: number) => {
     setManual(true);
     setStage(i);
+    // A visitor steering the demo has seen enough of it: conclude it so the
+    // registration experience is always revealed.
+    setDone(true);
   };
 
   const Active = SCREENS[FEATURES[stage].key];
