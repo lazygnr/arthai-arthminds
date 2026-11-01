@@ -38,7 +38,7 @@ export default function Landing() {
     <main className="min-h-dvh bg-background text-foreground overflow-hidden selection:bg-primary/30 selection:text-foreground">
       {/* Nav */}
       <header className="sticky top-0 z-40 backdrop-blur-xl bg-background/70 border-b hairline">
-        <div className="container flex h-14 items-center justify-between">
+        <div className="container flex h-14 items-center justify-between px-4 sm:px-8 lg:px-10">
           <Logo />
           <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
             <a href="#platform" className="hover:text-foreground transition-colors">Platform</a>
@@ -46,8 +46,8 @@ export default function Landing() {
             <a href="#studio" className="hover:text-foreground transition-colors">Studio</a>
             <a href="#team" className="hover:text-foreground transition-colors">Arthitects</a>
           </nav>
-          <div className="flex items-center gap-2">
-            <Button asChild variant="ghost" size="sm"><Link to="/auth">Sign in</Link></Button>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button asChild variant="ghost" size="sm" className="hidden min-[380px]:inline-flex"><Link to="/auth">Sign in</Link></Button>
             <Button asChild size="sm" className="bg-foreground text-background hover:bg-foreground/90">
               <Link to="/auth?mode=signup">Get Arth ID</Link>
             </Button>
@@ -86,7 +86,7 @@ export default function Landing() {
                 <a href="#platform">Explore the platform →</a>
               </Button>
             </div>
-            <div className="mt-12 flex items-center gap-6 text-xs text-muted-foreground font-mono">
+            <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground font-mono">
               <span>B.Com</span><span className="opacity-30">/</span>
               <span>BBA</span><span className="opacity-30">/</span>
               <span>CA</span><span className="opacity-30">/</span>
