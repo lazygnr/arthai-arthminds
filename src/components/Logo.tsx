@@ -9,7 +9,7 @@ export function Logo({ to = "/", size = "md" }: { to?: string; size?: "sm" | "md
       <span className={`relative ${mark} rounded-full overflow-hidden ring-1 ring-border bg-card shadow-[0_4px_20px_-6px_hsl(178_62%_48%/0.5)]`}>
         <img src={logoAsset.url} alt="Arth A.I" className="absolute inset-0 h-full w-full object-cover scale-110" />
       </span>
-      <span className={`font-display font-semibold tracking-tight ${text}`}>
+      <span className={`font-display font-semibold tracking-tight whitespace-nowrap ${text}`}>
         Arth<span className="text-muted-foreground"> A.I</span>
       </span>
     </Link>
