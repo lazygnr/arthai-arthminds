@@ -7,35 +7,37 @@
 @layer base {
   :root {
     /* Arth A.I. — calm editorial dark. Teal accent, amber reserved for signal. */
-    --background: 190 20% 5%;
-    --foreground: 180 12% 94%;
+    /* Palette locked to design spec: #080D0D bg, #0D1313 surface, #111919 elevated,
+       #1C2928 borders, #38C9C1 teal, #F1F4F4 text, #929B9B secondary text. */
+    --background: 180 24% 4%;
+    --foreground: 180 12% 95%;
 
-    --surface: 190 18% 7%;
-    --card: 190 16% 8%;
-    --card-foreground: 180 12% 94%;
+    --surface: 180 20% 6%;
+    --card: 180 19% 8%;
+    --card-foreground: 180 12% 95%;
 
-    --popover: 190 18% 7%;
-    --popover-foreground: 180 12% 94%;
+    --popover: 180 20% 6%;
+    --popover-foreground: 180 12% 95%;
 
-    --primary: 178 58% 52%;
+    --primary: 176 56% 50%;
     --primary-foreground: 190 30% 6%;
     --primary-glow: 178 65% 62%;
 
     --secondary: 32 70% 62%;
     --secondary-foreground: 190 30% 6%;
 
-    --muted: 190 12% 12%;
-    --muted-foreground: 190 6% 62%;
+    --muted: 180 10% 12%;
+    --muted-foreground: 180 5% 59%;
 
-    --accent: 178 58% 52%;
+    --accent: 176 56% 50%;
     --accent-foreground: 190 30% 6%;
 
     --destructive: 0 62% 55%;
     --destructive-foreground: 180 12% 96%;
 
-    --border: 190 12% 13%;
-    --input: 190 12% 11%;
-    --ring: 178 58% 52%;
+    --border: 177 19% 14%;
+    --input: 177 16% 12%;
+    --ring: 176 56% 50%;
 
     --radius: 0.625rem;
 

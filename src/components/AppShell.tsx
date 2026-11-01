@@ -170,12 +170,14 @@ export default function AppShell() {
               </Link>
             </div>
           </header>
-          <main className="flex-1 min-w-0 pb-16 md:pb-0">
+          <main
+            className="flex-1 min-w-0 pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0"
+          >
             <Outlet />
           </main>
           <nav
             aria-label="Primary"
-            className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t hairline bg-background/90 backdrop-blur-xl"
+            className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t hairline bg-background/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
           >
             <ul className="grid grid-cols-5">
               {mobileNav.map((n) => (
