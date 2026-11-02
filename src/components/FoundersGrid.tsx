@@ -18,7 +18,7 @@ const founders = [
     photo: suhas.url,
     linkedin: ARTH.network.linkedin,
     quote:
-      "Arth is the companion we wish we had — patient, prepared, and made for the way commerce is actually studied.",
+      "Arth is the companion we wish we had: patient, prepared, and made for the way commerce is actually studied.",
   },
 ];
 
@@ -34,14 +34,14 @@ export function FoundersGrid() {
             <div className="relative h-20 w-20 shrink-0 rounded-2xl overflow-hidden ring-1 ring-border bg-muted">
               <img
                 src={p.photo}
-                alt={`${p.name} — ${p.role}`}
+                alt={`${p.name}, ${p.role}`}
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent pointer-events-none" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="font-display font-semibold text-lg leading-tight truncate">{p.name}</div>
+              <div className="font-display font-semibold text-lg leading-tight">{p.name}</div>
               <div className="text-[11px] text-muted-foreground font-mono uppercase tracking-wider mt-1">
                 {p.role}
               </div>

@@ -10,10 +10,10 @@ export default function Cookies() {
 
       <Section title="Types of cookies we use">
         <ul className="list-disc pl-6 space-y-2">
-          <li><strong className="text-foreground">Essential cookies</strong> — required for sign in, security, and core platform features.</li>
-          <li><strong className="text-foreground">Preference cookies</strong> — remember settings like theme and language.</li>
-          <li><strong className="text-foreground">Analytics cookies</strong> — help us understand usage patterns and improve Arth.</li>
-          <li><strong className="text-foreground">Optional marketing cookies</strong> — personalize messaging across our channels.</li>
+          <li><strong className="text-foreground">Essential cookies</strong>: required for sign in, security, and core platform features.</li>
+          <li><strong className="text-foreground">Preference cookies</strong>: remember settings like theme and language.</li>
+          <li><strong className="text-foreground">Analytics cookies</strong>: help us understand usage patterns and improve Arth.</li>
+          <li><strong className="text-foreground">Optional marketing cookies</strong>: personalize messaging across our channels.</li>
         </ul>
       </Section>
 

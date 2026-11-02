@@ -1,13 +1,12 @@
 # Roadmap
 
-## Cinematic showcase (previous task)
-- [x] Replace chat preview + signup card with unified CinematicShowcase (laptop/phone device, 6 feature stages, Arth ID registration reveal)
-- [ ] Final retest after bezel + done-on-manual fixes (desktop + mobile, cookie banner dismissed)
+## Cinematic showcase
+- [x] Unified CinematicShowcase replacing chat preview + signup card (device mockup, 6 feature stages, Arth ID registration reveal)
+- [x] Retested desktop + mobile; CTAs route to working auth
 
-## Responsive design transformation (screenshot-referenced, staged)
-- [ ] Stage 1: Design tokens to screenshot spec (#080D0D bg, #0D1313 surface, #111919 elevated, #1C2928 borders, #38C9C1 teal, #F1F4F4/#929B9B/#687272 text) + responsive app shell
-- [ ] Stage 2: Desktop sidebar (collapsible) + mobile bottom nav (Home, Arth AI, Notes, Timer, Arth ID; teal active; safe-area insets); tablet intermediate
-- [ ] Stage 3: Study Home, Arth AI chat, Notes, Timer refinement per screenshots
-- [ ] Stage 4: Public landing page responsive refinement per screenshots
-- [ ] Stage 5: Auth flows regression test + full breakpoint sweep (320/360/375/390/402/430, 768/1024, 1280/1440/1920) + production build
-- Constraints: preserve auth, AI chat, notes, PDFs, mind maps, timer, routing, DB operations. No static mock data. No em dashes in UI text.
+## Responsive design transformation (screenshot-referenced)
+- [x] Stage 1: Tokens locked to spec (#080D0D bg, #0D1313 surface, #111919 elevated, #1C2928 borders, #38C9C1 teal, #F1F4F4/#929B9B text) in src/index.css
+- [x] Stage 2: Shell verified + safe-area insets added; desktop sidebar and mobile bottom nav never shown together
+- [x] Stage 3: Study Home (xl two-column focus + briefing), Arth AI chat height fix, Notes, Timer verified against reference
+- [x] Stage 4: Landing responsive fixes (wrapping course labels, 320px nav, founder card nowrap overflow), em dashes removed from visible text
+- [x] Stage 5: Auth regression checked (signup CTA, Google button, sign-in); breakpoint sweep 320-1920 clean; build OK

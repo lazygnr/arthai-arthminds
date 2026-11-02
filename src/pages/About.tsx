@@ -24,7 +24,7 @@ export default function About() {
           A studio building the commerce student's operating system.
         </h1>
         <p className="mt-6 text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          Arth A.I is built by Arth Minds — a small team designing calm, intelligent tools for ambitious commerce students in India.
+          Arth A.I is built by Arth Minds, a small team designing calm, intelligent tools for ambitious commerce students in India.
         </p>
         <CredibilityBadges className="mt-8" />
       </section>
@@ -36,7 +36,7 @@ export default function About() {
           <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-8">From Gagan, Founder of Arth A.I</h2>
           <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
             <p>
-              When we started Arth A.I, our goal was simple — to create the tool we wished every commerce student had. A mentor, study companion, and guide available whenever needed.
+              When we started Arth A.I, our goal was simple: to create the tool we wished every commerce student had. A mentor, study companion, and guide available whenever needed.
             </p>
             <p className="text-muted-foreground">
               We grew up answering long nights of accounting problems, hunting through dozens of tabs for clarity, and wishing our questions had one calm place to land. Arth is that place.

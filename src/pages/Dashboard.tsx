@@ -64,7 +64,7 @@ export default function Dashboard() {
   const goalPct = Math.min(100, Math.round((focus.today / Math.max(1, focus.goal)) * 100));
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-5 py-12 md:py-16 space-y-14 animate-fade-in">
+    <div className="mx-auto w-full max-w-2xl xl:max-w-5xl px-5 py-12 md:py-16 space-y-14 animate-fade-in">
       {/* Greeting */}
       <header>
         <p className="text-eyebrow">{today}</p>
@@ -74,8 +74,9 @@ export default function Dashboard() {
         <p className="text-muted-foreground mt-3 text-[15px] measure text-pretty">{line}</p>
       </header>
 
-      {/* Today's focus */}
-      <section>
+      {/* Today's focus + briefing share the row on wide screens */}
+      <div className="xl:grid xl:grid-cols-12 xl:gap-12 xl:space-y-0">
+      <section className={briefing.length > 0 ? "xl:col-span-7" : "xl:col-span-12"}>
         <SectionLabel>Today's focus</SectionLabel>
         <div className="mt-3 rounded-xl border hairline bg-card px-5 py-5 sm:px-6 sm:py-6">
           <h2 className="text-title font-semibold text-balance">
@@ -116,7 +117,7 @@ export default function Dashboard() {
 
       {/* Today's briefing */}
       {briefing.length > 0 && (
-        <section>
+        <section className="xl:col-span-5">
           <div className="flex items-center justify-between">
             <SectionLabel>Today's briefing</SectionLabel>
             <Link to="/app/news" className="text-[11px] font-mono text-muted-foreground hover:text-foreground">All news</Link>
@@ -140,6 +141,7 @@ export default function Dashboard() {
           </ul>
         </section>
       )}
+      </div>
 
       {/* Continue learning */}
       <section>
