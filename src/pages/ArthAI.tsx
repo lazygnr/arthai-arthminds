@@ -268,19 +268,80 @@ export default function ArthAI() {
 
       <div className="border-t border-border/50 bg-background/80 backdrop-blur-lg">
         <div className="max-w-3xl mx-auto px-4 md:px-6 py-4">
-          <div className="relative rounded-2xl border border-border/60 bg-card focus-within:border-primary/60 transition-colors">
+          <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-card focus-within:border-primary/60 transition-colors">
+            {/* Handoff Beam: subtle light along the lower edge; never interactive. */}
+            <HandoffBeam
+              state={beamState}
+              analyserRef={voice.analyserRef}
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-10"
+            />
             <Textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
-              placeholder="Ask Arth anything about commerce…"
-              className="min-h-[60px] max-h-[200px] resize-none border-0 bg-transparent focus-visible:ring-0 pr-14"
+              placeholder={voice.listening ? "Listening, speak now" : "Ask Arth anything about commerce…"}
+              aria-label="Message to Arth AI"
+              className="relative z-10 min-h-[60px] max-h-[200px] resize-none border-0 bg-transparent focus-visible:ring-0 pr-24"
             />
-            <Button onClick={() => send()} disabled={!input.trim() || streaming} size="icon" className="absolute bottom-2 right-2 h-9 w-9 bg-gradient-to-r from-primary to-secondary">
-              <Send className="h-4 w-4" />
-            </Button>
+            <div className="absolute bottom-2 right-2 z-20 flex items-center gap-1.5">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={voice.listening ? voice.stop : startVoice}
+                aria-label={voice.listening ? "Stop listening" : "Start voice input"}
+                title={voice.listening ? "Stop listening" : "Voice input"}
+                className={
+                  voice.listening
+                    ? "h-9 w-9 bg-primary text-primary-foreground hover:bg-primary/90"
+                    : "h-9 w-9 text-muted-foreground hover:text-foreground"
+                }
+              >
+                {voice.listening ? <Square className="h-3.5 w-3.5" /> : <Mic className="h-4 w-4" />}
+              </Button>
+              <Button
+                onClick={() => send()}
+                disabled={!input.trim() || streaming || voice.listening}
+                size="icon"
+                aria-label="Send message"
+                className="h-9 w-9 bg-gradient-to-r from-primary to-secondary"
+              >
+                <Send className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
+
+          {voice.listening && (
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-2">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+                </span>
+                Listening
+              </span>
+              <button
+                type="button"
+                onClick={voice.stop}
+                className="font-medium text-primary hover:underline"
+              >
+                Stop listening
+              </button>
+              <button
+                type="button"
+                onClick={voice.cancel}
+                className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground"
+                aria-label="Cancel voice input"
+              >
+                <Ban className="h-3 w-3" /> Cancel
+              </button>
+              <span className="hidden opacity-70 sm:inline">
+                Speech is transcribed by your browser's speech service
+              </span>
+            </div>
+          )}
           <p className="text-[10px] text-muted-foreground font-mono mt-2 text-center">Conversations stored locally on this device.</p>
+          <p aria-live="polite" className="sr-only">{voiceStatus}</p>
         </div>
       </div>
     </div>
