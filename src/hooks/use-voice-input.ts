@@ -69,6 +69,8 @@ export function useVoiceInput(opts: {
 
   const recRef = useRef<RecognitionLike | null>(null);
   const activeRef = useRef(false);
+  const manualEndRef = useRef(false);
+  const cancelledRef = useRef(false);
   const baseRef = useRef("");
   const finalRef = useRef("");
   const interimRef = useRef("");
@@ -92,6 +94,8 @@ export function useVoiceInput(opts: {
       const Ctor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
       if (!Ctor) return;
       activeRef.current = true;
+      manualEndRef.current = false;
+      cancelledRef.current = false;
       baseRef.current = baseText;
       finalRef.current = "";
       interimRef.current = "";
@@ -148,7 +152,7 @@ export function useVoiceInput(opts: {
         activeRef.current = false;
         releaseMic();
         if (recRef.current === rec) recRef.current = null;
-        if (optsRef.current.cancelledRef) return;
+        if (manualEndRef.current) return;
         // Recognition can end on its own (silence, service limits). Preserve
         // everything transcribed so far, including trailing interim text.
         setListening(false);
@@ -196,6 +200,7 @@ export function useVoiceInput(opts: {
   const stop = useCallback(() => {
     if (!activeRef.current) return;
     activeRef.current = false;
+    manualEndRef.current = true;
     try {
       recRef.current?.stop();
     } catch {
@@ -212,6 +217,8 @@ export function useVoiceInput(opts: {
   const cancel = useCallback(() => {
     if (!activeRef.current) return;
     activeRef.current = false;
+    manualEndRef.current = true;
+    cancelledRef.current = true;
     try {
       recRef.current?.abort();
     } catch {
