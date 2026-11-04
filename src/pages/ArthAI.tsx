@@ -3,10 +3,12 @@ import { Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Send, Sparkles, Trash2, Copy, RefreshCw, Check } from "lucide-react";
+import { Send, Sparkles, Trash2, Copy, RefreshCw, Check, Mic, Square, Ban } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Emblem } from "@/components/Emblem";
+import HandoffBeam, { type HandoffBeamState } from "@/components/ui/handoff-beam";
+import { useVoiceInput } from "@/hooks/use-voice-input";
 import { toast } from "sonner";
 
 type Msg = { role: "user" | "assistant"; content: string };
@@ -31,6 +33,35 @@ export default function ArthAI() {
 
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify(messages)); }, [messages]);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, streaming]);
+
+  // Voice input: transcription lands in the existing input; never auto-sends.
+  const [voiceStatus, setVoiceStatus] = useState("");
+  const voice = useVoiceInput({
+    onUpdate: (text) => setInput(text),
+    onEnd: (text) => {
+      setInput(text);
+      setVoiceStatus("Voice input stopped. Review or edit the transcription, then press Send.");
+    },
+    onCancel: (base) => {
+      setInput(base);
+      setVoiceStatus("Voice input cancelled.");
+    },
+  });
+  const startVoice = () => {
+    if (!voice.supported) {
+      toast.message("Voice input isn't available in this browser", {
+        description: "Try Chrome, Edge or Safari. Typing works everywhere.",
+      });
+      return;
+    }
+    setVoiceStatus("Listening. Speak now.");
+    voice.start(input);
+  };
+  const beamState: HandoffBeamState = voice.listening
+    ? "listening"
+    : streaming
+      ? "thinking"
+      : "idle";
 
   const send = async (text?: string) => {
     const content = (text ?? input).trim();
