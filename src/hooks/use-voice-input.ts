@@ -45,6 +45,26 @@ export type VoiceInput = {
   cancel: () => void;
 };
 
+type SpeechRecognitionCtor = new () => RecognitionLike;
+
+const getSpeechCtor = (): SpeechRecognitionCtor | null => {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as {
+    SpeechRecognition?: SpeechRecognitionCtor;
+    webkitSpeechRecognition?: SpeechRecognitionCtor;
+  };
+  return w.SpeechRecognition || w.webkitSpeechRecognition || null;
+};
+
+const getAudioContextCtor = (): (typeof AudioContext) | null => {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as {
+    AudioContext?: typeof AudioContext;
+    webkitAudioContext?: typeof AudioContext;
+  };
+  return w.AudioContext || w.webkitAudioContext || null;
+};
+
 const join = (...parts: string[]) =>
   parts
     .map((p) => p.trim())
@@ -57,11 +77,7 @@ export function useVoiceInput(opts: {
   onEnd?: (text: string) => void;
   onCancel?: (baseText: string) => void;
 } = {}): VoiceInput {
-  const [supported] = useState<boolean>(
-    () =>
-      typeof window !== "undefined" &&
-      !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)
-  );
+  const [supported] = useState<boolean>(() => !!getSpeechCtor());
   const [listening, setListening] = useState(false);
 
   const optsRef = useRef(opts);
@@ -91,7 +107,7 @@ export function useVoiceInput(opts: {
   const start = useCallback(
     (baseText: string) => {
       if (!supported || activeRef.current) return;
-      const Ctor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      const Ctor = getSpeechCtor();
       if (!Ctor) return;
       activeRef.current = true;
       manualEndRef.current = false;
@@ -179,7 +195,11 @@ export function useVoiceInput(opts: {
               return;
             }
             streamRef.current = stream;
-            const Ctx = window.AudioContext || (window as any).webkitAudioContext;
+            const Ctx = getAudioContextCtor();
+            if (!Ctx) {
+              stream.getTracks().forEach((t) => t.stop());
+              return;
+            }
             const ctx = new Ctx();
             audioCtxRef.current = ctx;
             const src = ctx.createMediaStreamSource(stream);

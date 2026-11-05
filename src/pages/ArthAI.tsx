@@ -273,7 +273,7 @@ export default function ArthAI() {
             <HandoffBeam
               state={beamState}
               analyserRef={voice.analyserRef}
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-10"
+              className="pointer-events-none absolute inset-x-0 bottom-0 left-0 h-10 w-full"
             />
             <Textarea
               value={input}
