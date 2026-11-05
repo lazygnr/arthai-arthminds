@@ -10,3 +10,8 @@
 - [x] Stage 3: Study Home (xl two-column focus + briefing), Arth AI chat height fix, Notes, Timer verified against reference
 - [x] Stage 4: Landing responsive fixes (wrapping course labels, 320px nav, founder card nowrap overflow), em dashes removed from visible text
 - [x] Stage 5: Auth regression checked (signup CTA, Google button, sign-in); breakpoint sweep 320-1920 clean; build OK
+
+## Arth AI chat: voice input + Handoff Beam
+- [x] Handoff Beam built from the user's spec at src/components/ui/handoff-beam.tsx (original supplied source never arrived; user approved building from description)
+- [x] Voice input via Web Speech API at src/hooks/use-voice-input.ts; wired into ArthAI composer (mic button, listening row, sr-only status, beam states)
+- [x] Verified: chat send/stream, beam idle/thinking visuals, mobile 390 overflow 0, mic denial handled, typecheck + lint + tests clean
