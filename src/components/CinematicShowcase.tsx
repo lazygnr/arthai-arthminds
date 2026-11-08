@@ -1,10 +1,10 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   ArrowDownRight, ArrowRight, BookOpen, Brain, BriefcaseBusiness, Check,
   ChevronRight, FileText, Home, Map, MessageCircle, Network, NotebookPen,
-  Play, Plus, Search, Send, Sparkles, TimerReset, Upload, X,
+  Play, Plus, Search, Send, Sparkles, TimerReset, Upload,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,15 +41,15 @@ const desktopNavigation = [
 ];
 
 function ContentButton({ children, onClick, className = "", variant = "outline" }: {
-  children: React.ReactNode; onClick: () => void; className?: string; variant?: "outline" | "ghost" | "default";
+  children: ReactNode; onClick: () => void; className?: string; variant?: "outline" | "ghost" | "default";
 }) {
   return <Button type="button" variant={variant} onClick={onClick} className={className}>{children}</Button>;
 }
 
-function DesktopPreview({ feature, onUse }: { feature: FeatureKey; onUse: (action: string) => void }) {
+function DesktopPreview({ feature, onUse, onSelect }: { feature: FeatureKey; onUse: (action: string) => void; onSelect: (feature: FeatureKey) => void }) {
   const [selectedTheme, setSelectedTheme] = useState("Ocean");
   const selected = FEATURES.find((item) => item.key === feature) ?? FEATURES[0];
-  const TimerIcon = selected.icon;
+  const TimerIcon = TimerReset;
 
   return (
     <div className="hidden md:block overflow-hidden rounded-lg border hairline bg-background shadow-[var(--shadow-elegant)]">
@@ -74,7 +74,7 @@ function DesktopPreview({ feature, onUse }: { feature: FeatureKey; onUse: (actio
               const Icon = item.icon;
               const active = item.key === feature;
               return (
-                <button key={item.key} type="button" onClick={() => onUse(`Open ${item.label}`)}
+                <button key={item.key} type="button" onClick={() => onSelect(item.key)}
                   aria-current={active ? "page" : undefined}
                   className={`flex h-9 w-full items-center gap-2.5 rounded-sm px-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"}`}>
                   <Icon className="h-4 w-4" strokeWidth={1.8} />{item.label}
@@ -126,7 +126,7 @@ function DesktopAI({ onUse }: { onUse: (action: string) => void }) {
       </div>
     </div>
     <form onSubmit={submit} className="flex items-center gap-2 rounded-md border hairline bg-card/50 p-2">
-      <input value={message} onChange={(event) => setMessage(event.target.value)} onFocus={() => onUse("Use the Arth AI message box")} aria-label="Ask Arth AI" placeholder="Ask Arth anything about commerce..." className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm outline-none placeholder:text-muted-foreground" />
+      <input value={message} onChange={(event) => setMessage(event.target.value)} aria-label="Ask Arth AI" placeholder="Ask Arth anything about commerce..." className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm outline-none placeholder:text-muted-foreground" />
       <Button type="submit" size="icon" aria-label="Send message" className="shrink-0"><Send className="h-4 w-4" /></Button>
     </form>
   </div>;
