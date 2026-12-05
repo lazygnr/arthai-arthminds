@@ -15,3 +15,8 @@
 - [x] Handoff Beam built from the user's spec at src/components/ui/handoff-beam.tsx (original supplied source never arrived; user approved building from description)
 - [x] Voice input via Web Speech API at src/hooks/use-voice-input.ts; wired into ArthAI composer (mic button, listening row, sr-only status, beam states)
 - [x] Verified: chat send/stream, beam idle/thinking visuals, mobile 390 overflow 0, mic denial handled, typecheck + lint + tests clean
+
+## Interactive landing product showcase
+- [ ] Replace the scripted cinematic carousel with six selectable device previews and gated actions
+- [ ] Reuse available mobile screenshot captures; report missing desktop, PDF, and Mind Map captures
+- [ ] Verify desktop/mobile rendering, feature selection, signup gate, keyboard access, and auth links
