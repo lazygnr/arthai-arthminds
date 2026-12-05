@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -31,6 +31,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           category?: string | null
@@ -70,15 +71,16 @@ export type Database = {
           created_at: string
           document_id: string
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           document_id: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -86,7 +88,7 @@ export type Database = {
           created_at?: string
           document_id?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -111,6 +113,7 @@ export type Database = {
           selected_text: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           document_id: string
@@ -150,6 +153,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -193,6 +197,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -237,6 +242,7 @@ export type Database = {
           user_id: string
           weight: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -285,6 +291,7 @@ export type Database = {
           user_id: string
           weight: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -319,6 +326,7 @@ export type Database = {
           user_id: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -338,7 +346,7 @@ export type Database = {
       mind_maps: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           source_id: string | null
           source_kind: string
@@ -347,9 +355,10 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source_id?: string | null
           source_kind?: string
@@ -360,7 +369,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           source_id?: string | null
           source_kind?: string
@@ -377,21 +386,22 @@ export type Database = {
           digest_date: string
           feed_count: number
           id: string
-          items: Json
+          items: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           digest_date: string
           feed_count?: number
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
         }
         Update: {
           created_at?: string
           digest_date?: string
           feed_count?: number
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -406,6 +416,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -448,6 +459,7 @@ export type Database = {
           study_style: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_custom_instructions?: string | null
           ai_personality?: string | null
@@ -491,15 +503,16 @@ export type Database = {
       resume_drafts: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           title: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           title?: string
           updated_at?: string
@@ -507,7 +520,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           title?: string
           updated_at?: string
@@ -521,6 +534,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -538,7 +552,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_overview: { Args: never; Returns: Json }
+      admin_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
