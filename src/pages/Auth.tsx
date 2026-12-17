@@ -23,7 +23,10 @@ type Step = "choose" | "signin" | "signup";
 export default function Auth() {
   const nav = useNavigate();
   const location = useLocation();
-  const [step, setStep] = useState<Step>("choose");
+  const [step, setStep] = useState<Step>(() => {
+    const params = new URLSearchParams(location.search);
+    return params.get("mode") === "signup" ? "signup" : "choose";
+  });
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");

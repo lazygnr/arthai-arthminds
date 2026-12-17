@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -137,7 +137,7 @@ function DesktopHome({ onUse }: { onUse: (action: string) => void }) {
     <div><p className="text-[10px] font-mono uppercase text-muted-foreground">Your study space</p><h3 className="mt-2 font-display text-3xl font-semibold">Good evening.</h3><p className="mt-2 text-sm text-muted-foreground">Your next idea is waiting.</p></div>
     <div className="grid grid-cols-[1.15fr_0.85fr] gap-4">
       <section className="rounded-md border hairline bg-card/50 p-5"><p className="text-[10px] font-mono uppercase text-muted-foreground">Today's focus</p><h4 className="mt-4 font-display text-xl font-semibold">Investment Banker</h4><p className="mt-1 text-sm text-muted-foreground">Continue: Business</p><div className="mt-6 flex justify-between text-[10px] text-muted-foreground"><span>0 min studied today</span><span>120 min goal</span></div><div className="mt-2 h-1 rounded-full bg-muted"><div className="h-full w-[8%] rounded-full bg-primary" /></div><div className="mt-5 flex flex-wrap gap-2"><ContentButton onClick={() => onUse("Continue learning")} variant="default" className="h-9 text-xs">Continue learning <ArrowRight className="ml-2 h-3.5 w-3.5" /></ContentButton><ContentButton onClick={() => onUse("Start a focus session")} className="h-9 text-xs"><Play className="mr-2 h-3.5 w-3.5" />Start focus</ContentButton></div></section>
-      <section className="rounded-md border hairline p-5"><div className="flex items-center justify-between"><p className="text-[10px] font-mono uppercase text-muted-foreground">Today's briefing</p><span className="text-[10px] text-primary">All news</span></div>{["Markets and business", "RBI policy watch", "Corporate finance"].map((item, index) => <div key={item} className="flex items-start gap-3 border-b hairline py-4 last:border-0"><span className="mt-0.5 text-[10px] font-mono text-muted-foreground">0{index + 1}</span><span className="text-xs leading-relaxed">{item}: a concise update for commerce students</span></div>)}</section>
+      <section className="rounded-md border hairline p-5"><div className="flex items-center justify-between"><p className="text-[10px] font-mono uppercase text-muted-foreground">Briefing preview</p><span className="text-[9px] text-muted-foreground">Sample layout</span></div>{["Markets and business", "Policy updates", "Corporate finance"].map((item, index) => <div key={item} className="flex items-start gap-3 border-b hairline py-4 last:border-0"><span className="mt-0.5 text-[10px] font-mono text-muted-foreground">0{index + 1}</span><span className="text-xs leading-relaxed">{item} · Commerce and finance briefing</span></div>)}</section>
     </div>
     <p className="flex items-center gap-2 text-[10px] text-muted-foreground"><BookOpen className="h-3.5 w-3.5 text-primary" /> Personal progress is available with your Arth ID</p>
   </div>;
@@ -182,7 +182,7 @@ function DesktopMindMap({ onUse }: { onUse: (action: string) => void }) {
 
 function DesktopTimer({ selectedTheme, setSelectedTheme, onUse }: { selectedTheme: string; setSelectedTheme: (theme: string) => void; onUse: (action: string) => void }) {
   return <div className="grid h-full grid-cols-[1fr_0.9fr] items-center gap-8">
-    <div><p className="text-[10px] font-mono uppercase text-muted-foreground">Arth Focus · Saturday</p><h3 className="mt-2 font-display text-2xl font-semibold">Make space to focus.</h3><p className="mt-2 text-sm text-muted-foreground">A 25-minute deep work session.</p><div className="mt-12 flex items-center gap-4"><div className="grid h-20 w-20 place-items-center rounded-full border-4 border-primary/30"><TimerIcon className="h-8 w-8 text-primary" /></div><div><div className="font-display text-5xl font-medium tabular-nums">25:00</div><p className="mt-1 text-[9px] font-mono uppercase text-muted-foreground">Focus session</p></div></div><div className="mt-7 flex gap-2"><Button onClick={() => onUse("Start a focus session")}><Play className="mr-2 h-4 w-4" />Start focus</Button><Button onClick={() => onUse("Save a focus session")} variant="outline">Save session</Button></div></div>
+    <div><p className="text-[10px] font-mono uppercase text-muted-foreground">Arth Focus · Personal timer</p><h3 className="mt-2 font-display text-2xl font-semibold">Make space to focus.</h3><p className="mt-2 text-sm text-muted-foreground">A 25-minute deep work session.</p><div className="mt-12 flex items-center gap-4"><div className="grid h-20 w-20 place-items-center rounded-full border-4 border-primary/30"><TimerReset className="h-8 w-8 text-primary" /></div><div><div className="font-display text-5xl font-medium tabular-nums">25:00</div><p className="mt-1 text-[9px] font-mono uppercase text-muted-foreground">Focus session</p></div></div><div className="mt-7 flex gap-2"><Button onClick={() => onUse("Start a focus session")}><Play className="mr-2 h-4 w-4" />Start focus</Button><Button onClick={() => onUse("Save a focus session")} variant="outline">Save session</Button></div></div>
     <div className="rounded-md border hairline p-4"><p className="text-[10px] font-mono uppercase text-muted-foreground">Choose a visual theme</p><div className="mt-3 grid grid-cols-2 gap-2">{["Focus Ring", "Ice Cube", "Bonfire", "Ocean", "Tree", "Hourglass", "Goal Meter"].map((theme) => <button type="button" key={theme} onClick={() => setSelectedTheme(theme)} aria-pressed={selectedTheme === theme} className={`flex min-h-12 items-center gap-2 rounded-sm border px-2 text-left text-[11px] transition-colors ${selectedTheme === theme ? "border-primary bg-primary/10 text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}><span className={`grid h-5 w-5 place-items-center rounded-full ${selectedTheme === theme ? "text-primary" : "text-muted-foreground"}`}>{selectedTheme === theme ? <Check className="h-3.5 w-3.5" /> : <TimerReset className="h-3.5 w-3.5" />}</span>{theme}</button>)}</div><p className="mt-4 text-[10px] text-muted-foreground">Selected: <span className="text-foreground">{selectedTheme}</span></p></div>
   </div>;
 }
@@ -234,8 +234,8 @@ export function CinematicShowcase() {
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">One intelligent workspace for commerce students. Learn, organise, explore and move ahead with Arth AI.</p>
       </header>
 
-      <div className="mx-auto mt-10 max-w-6xl md:mt-14">
-        <DesktopPreview feature={active} onUse={requestArthID} />
+      <div id="showcase-preview" role="tabpanel" aria-labelledby={`showcase-tab-${active}`} tabIndex={0} className="mx-auto mt-10 max-w-6xl outline-none focus-visible:ring-2 focus-visible:ring-ring md:mt-14">
+        <DesktopPreview feature={active} onUse={requestArthID} onSelect={setActive} />
         <MobilePreview feature={active} onUse={requestArthID} />
       </div>
 
@@ -252,12 +252,22 @@ export function CinematicShowcase() {
           {FEATURES.map((item) => {
             const Icon = item.icon;
             const isActive = item.key === active;
-            return <Button key={item.key} type="button" role="tab" id={`showcase-tab-${item.key}`} aria-selected={isActive} aria-controls="showcase-preview" variant={isActive ? "default" : "outline"} size="sm" onClick={() => setActive(item.key)} className="h-9 gap-2 rounded-md px-3 text-xs" tabIndex={isActive ? 0 : -1}>
+            const moveTab = (event: KeyboardEvent<HTMLButtonElement>) => {
+              const currentIndex = FEATURES.findIndex((entry) => entry.key === active);
+              const nextIndex = event.key === "ArrowRight" ? (currentIndex + 1) % FEATURES.length
+                : event.key === "ArrowLeft" ? (currentIndex - 1 + FEATURES.length) % FEATURES.length
+                  : event.key === "Home" ? 0 : event.key === "End" ? FEATURES.length - 1 : -1;
+              if (nextIndex < 0) return;
+              event.preventDefault();
+              const nextFeature = FEATURES[nextIndex].key;
+              setActive(nextFeature);
+              requestAnimationFrame(() => document.getElementById(`showcase-tab-${nextFeature}`)?.focus());
+            };
+            return <Button key={item.key} type="button" role="tab" id={`showcase-tab-${item.key}`} aria-selected={isActive} aria-controls="showcase-preview" variant={isActive ? "default" : "outline"} size="sm" onClick={() => setActive(item.key)} onKeyDown={moveTab} className="h-9 gap-2 rounded-md px-3 text-xs" tabIndex={isActive ? 0 : -1}>
               <Icon className="h-3.5 w-3.5" strokeWidth={1.8} />{item.shortLabel}
             </Button>;
           })}
         </div>
-        <div id="showcase-preview" role="tabpanel" aria-labelledby={`showcase-tab-${active}`} className="sr-only">{feature.label}: {feature.description}</div>
       </div>
 
       <footer className="mx-auto mt-16 max-w-3xl border-t hairline pt-10 text-center md:mt-20 md:pt-12">
