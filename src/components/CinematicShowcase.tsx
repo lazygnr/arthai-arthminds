@@ -211,7 +211,11 @@ function MobilePreview({ feature, onUse }: { feature: FeatureKey; onUse: (action
   return <div className="mx-auto w-[min(100%,276px)] select-none md:hidden">
     <div className="rounded-[2.2rem] border border-border/80 bg-card p-2 shadow-[var(--shadow-elegant)]">
       <div className="overflow-y-auto overscroll-contain rounded-[1.75rem] border hairline bg-background [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ aspectRatio: "720 / 1397", maxHeight: "min(68dvh, 610px)" }}>
-        {screenshot ? <img key={feature} src={screenshot.url} alt={alt} className="block h-auto w-full" draggable={false} /> : <MobileHTMLPreview feature={feature as "pdf" | "mindmaps"} onUse={onUse} />}
+        {screenshot ? (
+          <button type="button" onClick={() => onUse(`Use ${FEATURES.find((f) => f.key === feature)?.label}`)} className="block w-full cursor-pointer text-left focus-visible:outline-none" aria-label={`${alt}. Tap to use this feature`}>
+            <img key={feature} src={screenshot.url} alt="" width={720} height={1397} loading="lazy" decoding="async" className="block h-auto w-full" draggable={false} />
+          </button>
+        ) : <MobileHTMLPreview feature={feature as "pdf" | "mindmaps"} onUse={onUse} />}
       </div>
     </div>
     <p className="mt-3 text-center text-[10px] text-muted-foreground">Mobile app preview · Select an action to continue</p>
@@ -287,7 +291,7 @@ export function CinematicShowcase() {
           <DialogTitle className="font-display text-xl">{PROMPT_COPY.title}</DialogTitle>
           <DialogDescription className="leading-relaxed">{PROMPT_COPY.description}</DialogDescription>
         </DialogHeader>
-        <p className="rounded-sm border hairline bg-card/60 px-3 py-2 text-xs text-muted-foreground">{requestedAction} is ready when you are.</p>
+        <p className="sr-only">Requested: {requestedAction}</p>
         <DialogFooter className="flex-col gap-2 sm:flex-col sm:space-x-0">
           <Button asChild className="w-full"><Link to="/auth?mode=signup">Create your Arth ID <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
           <Button asChild variant="ghost" className="w-full"><Link to="/auth">Already have an Arth ID? Sign in <ChevronRight className="ml-1 h-4 w-4" /></Link></Button>
