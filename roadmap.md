@@ -17,6 +17,6 @@
 - [x] Verified: chat send/stream, beam idle/thinking visuals, mobile 390 overflow 0, mic denial handled, typecheck + lint + tests clean
 
 ## Interactive landing product showcase
-- [ ] Replace the scripted cinematic carousel with six selectable device previews and gated actions
-- [ ] Reuse available mobile screenshot captures; report missing desktop, PDF, and Mind Map captures
-- [ ] Verify desktop/mobile rendering, feature selection, signup gate, keyboard access, and auth links
+- [x] Replace the scripted cinematic carousel with six selectable device previews and gated actions
+- [x] Reuse available mobile screenshot captures; report missing desktop, PDF, and Mind Map captures
+- [x] Verify desktop/mobile rendering, feature selection, signup gate, keyboard access, and auth links
