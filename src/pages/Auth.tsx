@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Emblem } from "@/components/Emblem";
 import { toast } from "sonner";
+import { getInitialAuthStep } from "@/lib/authRoute";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Loader2, Mail, Eye, EyeOff } from "lucide-react";
 import {
@@ -23,10 +24,7 @@ type Step = "choose" | "signin" | "signup";
 export default function Auth() {
   const nav = useNavigate();
   const location = useLocation();
-  const [step, setStep] = useState<Step>(() => {
-    const params = new URLSearchParams(location.search);
-    return params.get("mode") === "signup" ? "signup" : "choose";
-  });
+  const [step, setStep] = useState<Step>(() => getInitialAuthStep(location.search));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");

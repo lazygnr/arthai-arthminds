@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { useIsMobile } from "@/hooks/use-mobile";
 import {
   ArrowDownRight, ArrowRight, BookOpen, Brain, BriefcaseBusiness, Check,
   ChevronRight, FileText, Home, Map, MessageCircle, Network, NotebookPen,
@@ -227,6 +228,7 @@ export function CinematicShowcase() {
   const [promptOpen, setPromptOpen] = useState(false);
   const [requestedAction, setRequestedAction] = useState("Use this feature");
   const reduceMotion = useReducedMotion();
+  const isMobile = useIsMobile();
   const feature = FEATURES.find((item) => item.key === active) ?? FEATURES[0];
   const requestArthID = (action: string) => { setRequestedAction(action); setPromptOpen(true); };
 
@@ -239,8 +241,7 @@ export function CinematicShowcase() {
       </header>
 
       <div id="showcase-preview" role="tabpanel" aria-labelledby={`showcase-tab-${active}`} tabIndex={0} className="mx-auto mt-10 max-w-6xl outline-none focus-visible:ring-2 focus-visible:ring-ring md:mt-14">
-        <DesktopPreview feature={active} onUse={requestArthID} onSelect={setActive} />
-        <MobilePreview feature={active} onUse={requestArthID} />
+        {isMobile ? <MobilePreview feature={active} onUse={requestArthID} /> : <DesktopPreview feature={active} onUse={requestArthID} onSelect={setActive} />}
       </div>
 
       <div className="mx-auto mt-8 max-w-5xl">
