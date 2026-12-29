@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Arth A.I</string>
+    <string name="title_activity_main">Arth A.I</string>
+    <string name="package_name">app.arthminds.arthai</string>
+    <string name="custom_url_scheme">app.arthminds.arthai</string>
+</resources>

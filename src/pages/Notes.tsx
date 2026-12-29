@@ -4,8 +4,9 @@ import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Plus, Search, Trash2, Sparkles } from "lucide-react";
+import { Plus, Search, Trash2, Sparkles, Share2 } from "lucide-react";
 import { toast } from "sonner";
+import { shareNote, triggerHaptic } from "@/lib/native";
 
 type Note = { id: string; title: string; content: string; subject: string | null; updated_at: string };
 
@@ -107,6 +108,18 @@ export default function Notes() {
               <Button size="sm" variant="outline" disabled={enhancing} onClick={() => aiAction("summary")}><Sparkles className="h-3.5 w-3.5" /> Summary</Button>
               <Button size="sm" variant="outline" disabled={enhancing} onClick={() => aiAction("keypoints")}>Key points</Button>
               <Button size="sm" variant="outline" disabled={enhancing} onClick={() => aiAction("revision")}>Revision sheet</Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-label="Share note"
+                onClick={async () => {
+                  void triggerHaptic("light");
+                  const res = await shareNote(active.title, active.content);
+                  if (res === "copied") toast.success("Note copied to clipboard");
+                }}
+              >
+                <Share2 className="h-4 w-4" />
+              </Button>
               <Button size="sm" variant="ghost" aria-label="Delete note" onClick={() => del(active.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
             </div>
             <div className="flex-1 overflow-y-auto">

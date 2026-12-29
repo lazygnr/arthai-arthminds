@@ -38,6 +38,7 @@ import BlogIndex from "./pages/blog/BlogIndex.tsx";
 import BlogPost from "./pages/blog/BlogPost.tsx";
 import AdminBlog from "./pages/blog/AdminBlog.tsx";
 import { CookieConsent } from "@/components/CookieConsent";
+import { NativeBridge } from "@/components/NativeBridge";
 import Admin from "./pages/Admin.tsx";
 
 const queryClient = new QueryClient();
@@ -49,6 +50,7 @@ const App = () => (
         <Toaster />
         <Sonner richColors theme="dark" />
         <BrowserRouter>
+          <NativeBridge />
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/auth" element={<Auth />} />

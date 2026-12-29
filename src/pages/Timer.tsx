@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Emblem } from "@/components/Emblem";
 import { Play, Pause, RotateCcw, Snowflake, Flame, Target, Circle, Waves, Sprout, Hourglass } from "lucide-react";
+import { notifyFocusComplete, triggerHaptic } from "@/lib/native";
 
 type Theme = "ice" | "bonfire" | "goal" | "ring" | "ocean" | "tree" | "hourglass";
 const THEME_KEY = "arth.timer.theme";
@@ -52,6 +53,8 @@ export default function Timer() {
           const newStreak = streak + 1;
           setStreak(newStreak);
           localStorage.setItem(STREAK_KEY, String(newStreak));
+          void triggerHaptic("success");
+          void notifyFocusComplete();
           return SESSION;
         }
         return r - 1;
@@ -99,10 +102,10 @@ export default function Timer() {
         <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mt-2">25-minute deep focus</p>
 
         <div className="mt-6 flex items-center justify-center gap-2">
-          <Button onClick={() => setRunning((r) => !r)} className="bg-gradient-to-r from-primary to-secondary text-primary-foreground">
+          <Button onClick={() => { void triggerHaptic("medium"); setRunning((r) => !r); }} className="bg-gradient-to-r from-primary to-secondary text-primary-foreground">
             {running ? <><Pause className="h-4 w-4" /> Pause</> : <><Play className="h-4 w-4" /> Start</>}
           </Button>
-          <Button variant="outline" onClick={() => { setRunning(false); setRemaining(SESSION); }}>
+          <Button variant="outline" onClick={() => { void triggerHaptic("light"); setRunning(false); setRemaining(SESSION); }}>
             <RotateCcw className="h-4 w-4" /> Reset
           </Button>
         </div>
